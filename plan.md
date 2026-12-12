@@ -95,7 +95,7 @@ Review the terms and permitted use for each reference source before importing or
 - Create a dedicated development database and a non-superuser application role; do not use the PostgreSQL administrator account from the app.
 - Keep database provisioning separate from ordered SQL migrations for PostgreSQL schema changes.
 - Store the local connection string in an ignored environment file. Add only a redacted placeholder to `.env.example`.
-- Apply and verify `database/migrations/001_initial_schema.sql` in DEV; apply that same migration to PROD only when ready.
+- Apply and verify `database/migrations/000_bookkeeping.sql` through `006_collection.sql` in numeric order in DEV; apply the same files to PROD only when ready.
 - Add a small, clearly fake seed dataset for development; never seed real personal collection data.
 - After registering normally, the owner will use pgAdmin/SQL with PostgreSQL administrator access to add the application Admin role to their own account. The running application must use a separate, least-privilege database role, never the PostgreSQL superuser.
 
@@ -141,7 +141,7 @@ Build each slice end-to-end (screen, server/API behavior, persistence, validatio
 
 ## Database design status
 
-The MVP schema is implemented in [001_initial_schema.sql](./database/migrations/001_initial_schema.sql) and documented in [database-design.md](./docs/database/database-design.md). The design document is authoritative for relationships, tables, fields, and constraints.
+The MVP schema is implemented by the ordered migrations [000_bookkeeping.sql](./database/migrations/000_bookkeeping.sql), [001_lookup.sql](./database/migrations/001_lookup.sql), [002_seed_lookup.sql](./database/migrations/002_seed_lookup.sql), [003_geography.sql](./database/migrations/003_geography.sql), [004_currency.sql](./database/migrations/004_currency.sql), [005_banknote.sql](./database/migrations/005_banknote.sql), and [006_collection.sql](./database/migrations/006_collection.sql), and documented in [database-design.md](./docs/database/database-design.md). The design document is authoritative for relationships, tables, fields, and constraints.
 
 ## Important decisions to revisit
 

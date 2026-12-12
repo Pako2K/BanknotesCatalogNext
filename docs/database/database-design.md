@@ -1,9 +1,16 @@
 # Database design
 
-The schema is implemented in the single transactional migration
-[`001_initial_schema.sql`](../../database/migrations/001_initial_schema.sql).
-The migration creates the tables, indexes, triggers, and lookup data. 
-Apply it once per environment with the migrator role. 
+The schema is implemented by the ordered transactional migrations
+[`000_bookkeeping.sql`](../../database/migrations/000_bookkeeping.sql),
+[`001_lookup.sql`](../../database/migrations/001_lookup.sql),
+[`002_seed_lookup.sql`](../../database/migrations/002_seed_lookup.sql), and
+[`003_geography.sql`](../../database/migrations/003_geography.sql),
+[`004_currency.sql`](../../database/migrations/004_currency.sql),
+[`005_banknote.sql`](../../database/migrations/005_banknote.sql), and
+[`006_collection.sql`](../../database/migrations/006_collection.sql).
+They create migration tracking, lookup tables and data, geography, currency,
+banknote catalog, account, and collection tables, indexes, triggers, and views.
+Apply them once per environment in numeric order with the migrator role.
 This document is the authoritative reference for the schema.
 
 ## Relationships
@@ -14,6 +21,7 @@ currency (replaced) * ── * currency (replacement) through currency_replaceme
 currency 1 ── * currency_unit 1 ── * banknote_type                                  ==> Currencies can have multiple units which are used in different banknotes
 currency_unit 1 ── * currency_unit_quantity_name                                     ==> Units can define quantity-specific names
 currency 1 ── * banknote_series 1 ── * banknote_type 1 ── * banknote_variant        ==> Trivial
+banknote_type * ── * tag through banknote_tag                                         ==> A banknote type can have typical subject tags on either side or both sides
 banknote_series * ── * geographic_entity through series_geography                   ==> One series can be linked to one or more entities and vice versa
 currency * ── * geographic_entity through currency_geography                        ==> One currency can be linked to one or more entities and vice versa
 issuing_authority * ── * geographic_entity through issuing_authority_geography      ==> One issuer can be linked to one or more entities and vice versa
@@ -80,8 +88,10 @@ and descriptions are user-facing text, and sort fields control display order.
 | `banknote_printer` | `name`, `city?`, `country?`, `description?` | Printer organization and free-text location/details. |
 | `banknote_series` | `currency_id`, `issuing_authority_id`, `name`, `decree_or_law?`, `is_commemorative`, `is_provisional`, `is_emergency` | Notes grouped by currency, series name, and issuing authority. The optional decree or law is the series-level legal basis. Commemorative, provisional, and emergency flags default to false and describe the series. |
 | `series_geography` | `series_id`, `geographic_entity_id`, `relationship_kind`, `valid_from?`, `valid_to?` | Series-specific scope. `relationship_kind` is `issuing_area`, `issued_for`, `circulation_area`, `legal_tender_area`, or `other`. |
-| `banknote_type` | `currency_id`, `series_id`, `currency_unit_id`, `instrument_type_code`, `face_value_numerator`, `face_value_denominator`, `printed_face_value?`, `printed_denomination_name?`, `horizontal_size_mm?`, `vertical_size_mm?`, `main_orientation`, `composition_code?` | `instrument_type_code` references the instrument-form lookup and defaults to `standard_banknote`. Denomination is numerator divided by denominator in the linked unit; denominator defaults to 1. `printed_face_value` preserves the complete displayed face-value wording. `printed_denomination_name` is an optional exact printed unit-name override for exceptional cases. Dimensions are optional positive millimeter values and are stored together; `main_orientation` defaults to `horizontal`. `composition_code` references the material lookup. |
-| `banknote_variant` | `currency_id`, `type_id`, `issue_year`, `issued_for_circulation`, `has_overprint_or_overstamp`, `base_catalog_reference_id?`, `decree_or_law?`, `printed_date_gregorian`, `printed_date_non_gregorian?`, `printed_date_non_gregorian_calendar?`, `is_gregorian_date_printed`, `serial_number_format?`, `printer_id?`, `printer_imprint?`, `description?` | A catalog distinction within a banknote type. `issued_for_circulation` defaults to true; `has_overprint_or_overstamp` defaults to false. The variant's optional decree or law overrides the series value when present. The Gregorian date/equivalent is required by design; an optional non-Gregorian date is paired with its calendar. The flag indicates whether the Gregorian date is visibly printed. `base_catalog_reference_id` optionally links to the underlying note's catalog reference. The imprint stores visible text. |
+| `banknote_type` | `currency_id`, `series_id`, `currency_unit_id`, `instrument_type_code`, `face_value_numerator`, `face_value_denominator`, `printed_face_value?`, `printed_denomination_name?`, `horizontal_size_mm?`, `vertical_size_mm?`, `main_orientation`, `composition_code?`, `obverse_description?`, `reverse_description?` | `instrument_type_code` references the instrument-form lookup and defaults to `standard_banknote`. Denomination is numerator divided by denominator in the linked unit; denominator defaults to 1. `printed_face_value` preserves the complete displayed face-value wording. `printed_denomination_name` is an optional exact printed unit-name override for exceptional cases. Dimensions are optional positive millimeter values and are stored together; `main_orientation` defaults to `horizontal`. `composition_code` references the material lookup. The two optional descriptions distinguish obverse and reverse text. |
+| `tag` | `name`, `slug`, `parent_tag_id?` | Hierarchical lookup for typical banknote subjects. Slugs are globally unique; names are unique within their parent, with separate uniqueness for root tags. Deleting a parent tag cascades to its child tags. |
+| `banknote_tag` | `banknote_id`, `tag_id`, `side` | Associates a banknote type with a typical subject tag. `side` is `O` (obverse), `R` (reverse), or `B` (both sides). Deleting a tag cascades to its banknote associations. |
+| `banknote_variant` | `currency_id`, `type_id`, `issue_year`, `issued_for_circulation`, `has_overprint_or_overstamp`, `base_catalog_reference_id?`, `decree_or_law?`, `printed_date_gregorian`, `printed_date_non_gregorian?`, `printed_date_non_gregorian_calendar?`, `is_gregorian_date_printed`, `serial_number_format?`, `printer_id?`, `printer_imprint?`, `obverse_description?`, `reverse_description?` | A catalog distinction within a banknote type. `issued_for_circulation` defaults to true; `has_overprint_or_overstamp` defaults to false. The variant's optional decree or law overrides the series value when present. The Gregorian date/equivalent is required by design; an optional non-Gregorian date is paired with its calendar. The flag indicates whether the Gregorian date is visibly printed. `base_catalog_reference_id` optionally links to the underlying note's catalog reference. The imprint stores visible text. The two optional descriptions distinguish obverse and reverse text. |
 | `banknote_variant_signature` | `variant_id`, `signature_order`, `signatory_name`, `signature_title?` | Ordered signatures; up to four per variant. |
 | `banknote_variant_security_feature` | `variant_id`, `feature_type_id`, `details?` | One security feature and optional details. Multiple rows are allowed. |
 | `banknote_variant_code` | `variant_id`, `code_type_id`, `code_value`, `details?` | Additional printed codes, with optional details. |

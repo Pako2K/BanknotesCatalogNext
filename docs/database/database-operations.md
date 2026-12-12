@@ -60,13 +60,19 @@ In pgAdmin's Browser, connect to your server, then right-click its `postgres` da
 
 # PostgreSQL database: Apply the initial schema
 
-Apply the first migration from the repository root using the environment's migrator role:
+Apply the initial migrations from the repository root in numeric order using the environment's migrator role:
 
 ```text
-psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/001_initial_schema.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/000_bookkeeping.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/001_lookup.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/002_seed_lookup.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/003_geography.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/004_currency.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/005_banknote.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/006_collection.sql
 ```
 
-The single-file migration keeps table structure, indexes, triggers, lookup data, and migration tracking in one transaction. It seeds roles, grades, geographic lookup values, currency-geography relation types, banknote instrument and composition types, calendar types, and banknote-variant feature, code, and classification types. Check the `migration_meta.schema_migrations` record before applying it; do not run the same migration twice.
+Each file is transactional and records its version in `migration_meta.schema_migrations`. The lookup migration creates lookup tables and indexes; the seed migration adds lookup data. The geography and currency migrations create their respective domain tables and indexes. The banknote migration creates issuing authorities, series, types, variants, tags, references, triggers, and views. The collection migration creates accounts and collection tables. Check the migration records before applying files; do not run the same version twice.
 
 Check whether a version is already applied with:
 
@@ -74,10 +80,16 @@ Check whether a version is already applied with:
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -c "SELECT version, description, applied_at FROM migration_meta.schema_migrations ORDER BY version"
 ```
 
-After applying and verifying it in DEV, apply the exact same file to PROD when you are ready:
+After applying and verifying them in DEV, apply the exact same files in the same order to PROD when you are ready:
 
 ```text
-psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/001_initial_schema.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/000_bookkeeping.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/001_lookup.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/002_seed_lookup.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/003_geography.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/004_currency.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/005_banknote.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/006_collection.sql
 ```
 
 ## Future schema changes
