@@ -1,0 +1,83 @@
+\set ON_ERROR_STOP on
+
+-- Validate DEV/PROD and derive the database and role names.
+SELECT CASE
+    WHEN upper(:'env') IN ('DEV', 'PROD') THEN 'true'
+    ELSE 'false'
+END AS valid_env
+\gset
+
+\if :valid_env
+\else
+    \echo 'Invalid env. Use DEV or PROD.'
+    \quit 2
+\endif
+
+SELECT upper(:'env') AS env_name, lower(:'env') AS role_env
+\gset
+
+SELECT format('BanknotesCatalog-%s', :'env_name') AS database_name,
+       format('banknotes_%s_migrator', :'role_env') AS migrator_role,
+       format('banknotes_%s_app', :'role_env') AS app_role
+\gset
+
+-- Create login roles; only the migrator can manage the database schema.
+SELECT format(
+    'CREATE ROLE %I LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION',
+    :'migrator_role'
+)
+WHERE NOT EXISTS (
+    SELECT 1 FROM pg_roles WHERE rolname = :'migrator_role'
+)
+\gexec
+
+ALTER ROLE :"migrator_role"
+    LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+
+SELECT format(
+    'CREATE ROLE %I LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION',
+    :'app_role'
+)
+WHERE NOT EXISTS (
+    SELECT 1 FROM pg_roles WHERE rolname = :'app_role'
+)
+\gexec
+
+ALTER ROLE :"app_role"
+    LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+
+-- Create the database if needed and grant the runtime role connection access.
+SELECT format(
+    'CREATE DATABASE %I OWNER %I',
+    :'database_name',
+    :'migrator_role'
+)
+WHERE NOT EXISTS (
+    SELECT 1 FROM pg_database WHERE datname = :'database_name'
+)
+\gexec
+
+ALTER DATABASE :"database_name" OWNER TO :"migrator_role";
+REVOKE ALL ON DATABASE :"database_name" FROM PUBLIC;
+GRANT CONNECT ON DATABASE :"database_name" TO :"app_role";
+
+-- Reuse connection settings when switching; psql may prompt for the password again.
+\connect -reuse-previous=on :database_name
+
+-- Restrict the default schema and create the application's schema.
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+
+CREATE SCHEMA IF NOT EXISTS app AUTHORIZATION :"migrator_role";
+ALTER SCHEMA app OWNER TO :"migrator_role";
+
+-- Give the app data access, including for tables created by future migrations.
+GRANT USAGE ON SCHEMA app TO :"app_role";
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA app TO :"app_role";
+GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA app TO :"app_role";
+
+ALTER DEFAULT PRIVILEGES FOR ROLE :"migrator_role" IN SCHEMA app
+    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO :"app_role";
+ALTER DEFAULT PRIVILEGES FOR ROLE :"migrator_role" IN SCHEMA app
+    GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO :"app_role";
+
+\echo Provisioned :database_name with roles :"migrator_role" and :"app_role".
