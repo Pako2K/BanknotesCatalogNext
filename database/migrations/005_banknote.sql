@@ -30,6 +30,7 @@ CREATE TABLE app.banknote_series (
     is_commemorative boolean NOT NULL DEFAULT false,
     is_provisional boolean NOT NULL DEFAULT false,
     is_emergency boolean NOT NULL DEFAULT false,
+    description text,
     UNIQUE (currency_id, name),
     UNIQUE (currency_id, id)
 );

@@ -62,7 +62,7 @@ and descriptions are user-facing text, and sort fields control display order.
 
 | Table | Other fields | Purpose |
 | --- | --- | --- |
-| `currency` | `iso_4217_3?` | Stable currency identity and optional ISO code. |
+| `currency` | `iso_4217_3?`, `description` | Stable currency identity, optional ISO code, and required free-text description. |
 | `currency_replacement` | `replaced_currency_id`, `replacement_currency_id`, `replacement_units_per_replaced_unit?` | One row per distinct directed pair; multiple rows allow splits and mergers. The optional positive fixed rate is the number of replacement-currency units for one unit of the replaced currency. |
 | `currency_name_period` | `currency_id`, `short_name`, `official_name`, `valid_from_year`, `valid_to_year?` | Paired short and official names over time. |
 | `currency_unit` | `currency_id`, `name`, `plural_name?`, `kind`, `symbol?`, `valid_from_year`, `valid_to_year?` | A named denomination unit for the currency. `kind` is `superunit`, `subunit`, or `alternative`; year bounds indicate when the unit is valid. `plural_name` is the unit's direct plural form. When it is absent, use the matching quantity-specific name from `currency_unit_quantity_name`. |
@@ -72,10 +72,10 @@ and descriptions are user-facing text, and sort fields control display order.
 
 | Table | Other fields | Purpose |
 | --- | --- | --- |
-| `geographic_entity` | `short_name`, `entity_type_id`, `iso_3166_1_3?`, `primary_continent_id`, `secondary_continent_id?` | Stable identity for a country, territory, union, or other catalog entity. |
+| `geographic_entity` | `short_name`, `entity_type_id`, `iso_3166_1_3?`, `primary_continent_id`, `secondary_continent_id?`, `description` | Stable identity for a country, territory, union, or other catalog entity, with a required free-text description. |
 | `geographic_entity_name_period` | `geographic_entity_id`, `official_name`, `valid_from_year`, `valid_to_year?` | Official names over time. |
 | `geographic_entity_relation` | `subject_entity_id`, `relation_type_id`, `object_entity_id`, `valid_from_year`, `valid_to_year?`, `notes?` | Directed, dated relationships: the subject is the source entity and the object is the target. |
-| `geographic_entity_group` | `short_name` | Curated group for combined catalog filtering. |
+| `geographic_entity_group` | `short_name`, `description` | Curated group for combined catalog filtering, with a required free-text description. |
 | `geographic_entity_group_member` | `group_id`, `geographic_entity_id` | Entities belonging to a group. |
 | `issuing_authority` | `name` | Organization responsible for issuing a series. |
 | `issuing_authority_geography` | `issuing_authority_id`, `geographic_entity_id`, `valid_from?`, `valid_to?` | The authority's geographic affiliation over time. |
@@ -86,7 +86,7 @@ and descriptions are user-facing text, and sort fields control display order.
 | Table | Other fields | Purpose |
 | --- | --- | --- |
 | `banknote_printer` | `name`, `city?`, `country?`, `description?` | Printer organization and free-text location/details. |
-| `banknote_series` | `currency_id`, `issuing_authority_id`, `name`, `decree_or_law?`, `is_commemorative`, `is_provisional`, `is_emergency` | Notes grouped by currency, series name, and issuing authority. The optional decree or law is the series-level legal basis. Commemorative, provisional, and emergency flags default to false and describe the series. |
+| `banknote_series` | `currency_id`, `issuing_authority_id`, `name`, `decree_or_law?`, `is_commemorative`, `is_provisional`, `is_emergency`, `description?` | Notes grouped by currency, series name, and issuing authority. The optional decree or law is the series-level legal basis. Commemorative, provisional, and emergency flags default to false and describe the series. The optional description stores free-text series context. |
 | `series_geography` | `series_id`, `geographic_entity_id`, `relationship_kind`, `valid_from?`, `valid_to?` | Series-specific scope. `relationship_kind` is `issuing_area`, `issued_for`, `circulation_area`, `legal_tender_area`, or `other`. |
 | `banknote_type` | `currency_id`, `series_id`, `currency_unit_id`, `instrument_type_code`, `face_value_numerator`, `face_value_denominator`, `printed_face_value?`, `printed_denomination_name?`, `horizontal_size_mm?`, `vertical_size_mm?`, `main_orientation`, `composition_code?`, `obverse_description?`, `reverse_description?` | `instrument_type_code` references the instrument-form lookup and defaults to `standard_banknote`. Denomination is numerator divided by denominator in the linked unit; denominator defaults to 1. `printed_face_value` preserves the complete displayed face-value wording. `printed_denomination_name` is an optional exact printed unit-name override for exceptional cases. Dimensions are optional positive millimeter values and are stored together; `main_orientation` defaults to `horizontal`. `composition_code` references the material lookup. The two optional descriptions distinguish obverse and reverse text. |
 | `tag` | `name`, `slug`, `parent_tag_id?` | Hierarchical lookup for typical banknote subjects. Slugs are globally unique; names are unique within their parent, with separate uniqueness for root tags. Deleting a parent tag cascades to its child tags. |
