@@ -15,6 +15,14 @@ A web-first catalog and personal collection manager. See [plan.md](./plan.md) fo
 
 The clients should use server/API boundaries for data access. Keep database access and credentials on the server; do not put real user data, credentials, database files, or unlicensed catalog content in Git.
 
+The current web header provides a persistent login entry. On mobile it appears
+as a compact icon beside the brand so the six-item catalog navigation keeps its
+two-row layout. On screens narrower than 450 px, the brand icon is hidden and
+the login control remains aligned with the title. Below 1240 px, the header
+uses a two-row layout that keeps the login control aligned with the title.
+Until authentication is available, “My collection” remains visible but disabled
+in both the header and home-page card grid.
+
 ## Database setup
 
 The portable PostgreSQL provisioning script and instructions are in [docs/database-operations.md](./docs/database/database-operations.md). Run it once per environment to create the database, roles, and `app` schema, then apply the initial schema migration. See [docs/database/database-design.md](./docs/database/database-design.md) for the MVP tables and relationships.

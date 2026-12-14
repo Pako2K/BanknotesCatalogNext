@@ -94,6 +94,32 @@ a {
   letter-spacing: 0.025em;
 }
 
+.login-button {
+  min-height: 42px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--foreground);
+  background: rgba(255, 255, 255, 0.78);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  order: 3;
+  transition: background 160ms ease, border 160ms ease, transform 160ms ease;
+}
+
+.login-button:hover,
+.login-button:focus-visible {
+  border-color: #b9b7b0;
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
 .brand__mark {
   width: 38px;
   height: 38px;
@@ -117,9 +143,11 @@ a {
   align-items: flex-start;
   justify-content: flex-start;
   gap: 4px;
+  order: 2;
 }
 
-.main-nav a {
+.main-nav a,
+.main-nav__disabled {
   padding: 9px 11px;
   border-radius: 9px;
   color: #52636b;
@@ -128,6 +156,22 @@ a {
   font-weight: 650;
   white-space: nowrap;
   transition: background 160ms ease, color 160ms ease;
+}
+
+.main-nav__disabled {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #7c878c;
+  cursor: not-allowed;
+}
+
+.main-nav__status {
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .main-nav a:hover,
@@ -279,6 +323,29 @@ a {
   box-shadow: 0 16px 38px rgba(23, 37, 45, 0.08);
 }
 
+.menu-card--disabled {
+  border-style: dashed;
+  background: #f4f3ef;
+  cursor: not-allowed;
+}
+
+.menu-card--disabled:hover,
+.menu-card--disabled:focus-visible {
+  border-color: var(--border);
+  transform: none;
+  box-shadow: none;
+}
+
+.menu-card--disabled .menu-card__icon {
+  color: #78868d;
+  background: #e5e4df;
+}
+
+.menu-card--disabled strong,
+.menu-card--disabled .menu-card__arrow {
+  color: #78868d;
+}
+
 .menu-card__icon {
   width: 40px;
   height: 40px;
@@ -309,6 +376,18 @@ a {
 .menu-card__arrow {
   color: var(--accent);
   font-size: 1.2rem;
+}
+
+.menu-card__status {
+  width: fit-content;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: #6d777c;
+  background: #e6e5e0;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
 }
 
 .placeholder-page {
@@ -342,9 +421,43 @@ a {
   line-height: 1.65;
 }
 
-@media (max-width: 920px) {
+@media (min-width: 921px) and (max-width: 1240px) {
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 32px;
+  }
+
+  .login-button {
+    order: 1;
+  }
+
   .main-nav {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+    align-self: start;
+  }
+}
+
+@media (max-width: 920px) {
+  .login-button {
+    order: 1;
+  }
+
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+  }
+
+  .main-nav {
+    width: 100%;
     flex-basis: 100%;
+    grid-column: 1 / -1;
+    align-self: start;
     justify-content: flex-start;
   }
 
@@ -394,6 +507,26 @@ a {
     min-height: 76px;
   }
 
+  .login-button {
+    width: 33px;
+    min-height: 33px;
+    padding: 0;
+    border-color: rgba(255, 255, 255, 0.38);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.10);
+    order: 1;
+  }
+
+  .login-button:hover,
+  .login-button:focus-visible {
+    border-color: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .login-button__label {
+    display: none;
+  }
+
   .main-nav {
     flex-basis: 100%;
     display: grid;
@@ -412,7 +545,8 @@ a {
     background: transparent;
   }
 
-  .main-nav a {
+  .main-nav a,
+  .main-nav__disabled {
     min-height: 34px;
     padding: 6px 4px;
     display: grid;
@@ -428,6 +562,14 @@ a {
   .main-nav a:focus-visible {
     background: rgba(255, 255, 255, 0.12);
     color: #fff;
+  }
+
+  .main-nav__disabled {
+    color: rgba(255, 255, 255, 0.48);
+  }
+
+  .main-nav__status {
+    font-size: 0.56rem;
   }
 
   .site-header__inner,
@@ -467,5 +609,15 @@ a {
   .catalog-menu {
     padding-top: 24px;
     padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 449px) {
+  .brand__mark {
+    display: none;
+  }
+
+  .brand {
+    gap: 0;
   }
 }

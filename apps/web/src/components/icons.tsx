@@ -4,6 +4,8 @@ type IconName =
   | "currency"
   | "denomination"
   | "globe"
+  | "lock"
+  | "login"
   | "search"
   | "year";
 
@@ -60,6 +62,20 @@ export function Icon({ name, size = 24 }: IconProps) {
         <svg {...commonProps}>
           <circle cx="12" cy="12" r="9" />
           <path d="M3.5 12h17M12 3c2.2 2.4 3.4 5.4 3.4 9S14.2 18.6 12 21c-2.2-2.4-3.4-5.4-3.4-9S9.8 5.4 12 3Z" />
+        </svg>
+      );
+    case "lock":
+      return (
+        <svg {...commonProps}>
+          <rect x="5" y="10" width="14" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+        </svg>
+      );
+    case "login":
+      return (
+        <svg {...commonProps}>
+          <path d="M14 8l4 4-4 4M18 12H7" />
+          <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5" />
         </svg>
       );
     case "search":

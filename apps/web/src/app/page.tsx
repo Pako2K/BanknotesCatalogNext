@@ -37,9 +37,10 @@ const menuItems = [
   },
   {
     title: "My collection",
-    description: "Open a summary of your own banknote collection.",
+    description: "Sign in to view your personal banknote collection.",
     href: "/collection",
     icon: "collection" as const,
+    disabled: true,
   },
 ];
 
@@ -71,20 +72,40 @@ export default function Home() {
         </div>
 
         <div className="menu-grid">
-          {menuItems.map((item) => (
-            <Link className="menu-card" href={item.href} key={item.href}>
-              <span className="menu-card__icon">
-                <Icon name={item.icon} size={26} />
-              </span>
-              <span>
-                <strong>{item.title}</strong>
-                <span>{item.description}</span>
-              </span>
-              <span className="menu-card__arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          ))}
+          {menuItems.map((item) =>
+            item.disabled ? (
+              <div
+                className="menu-card menu-card--disabled"
+                key={item.href}
+                aria-disabled="true"
+              >
+                <span className="menu-card__icon">
+                  <Icon name={item.icon} size={26} />
+                </span>
+                <span>
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
+                  <span className="menu-card__status">Sign-in required</span>
+                </span>
+                <span className="menu-card__arrow" aria-hidden="true">
+                  <Icon name="lock" size={18} />
+                </span>
+              </div>
+            ) : (
+              <Link className="menu-card" href={item.href} key={item.href}>
+                <span className="menu-card__icon">
+                  <Icon name={item.icon} size={26} />
+                </span>
+                <span>
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
+                </span>
+                <span className="menu-card__arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            ),
+          )}
         </div>
       </section>
     </main>

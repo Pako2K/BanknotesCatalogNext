@@ -20,6 +20,14 @@ The home page currently provides the main catalog navigation, search
 destination, and collection-summary destination. Catalog data and search
 behavior are planned for later iterations.
 
+The header includes a login entry. It uses a labeled button on larger screens
+and a compact icon button on mobile so the existing catalog navigation keeps
+its two-row layout. Below 450 px, the brand icon is hidden so the login control
+stays aligned with the title. Below 1240 px, the header uses a two-row layout
+that keeps the login control aligned with the title. “My collection” is shown
+as disabled until authentication is available, in both the header and
+home-page card grid.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
