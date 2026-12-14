@@ -4,7 +4,7 @@ A web-first catalog and personal collection manager. See [plan.md](./plan.md) fo
 
 ## Repository layout
 
-- `apps/web/` — Next.js web application (to be scaffolded).
+- `apps/web/` — Next.js web application with the initial catalog navigation shell.
 - `apps/console/` — reserved for a future console client.
 - `apps/mobile/` — reserved for a possible future mobile client.
 - `packages/shared/` — small, client-safe contracts or utilities shared by clients when needed.
