@@ -17,6 +17,31 @@ body {
   margin: 0;
 }
 
+@media (min-width: 921px) {
+  body:has(.hero) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  body:has(.hero)::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 50%;
+    z-index: 0;
+    width: min(1600px, calc(100% - 40px));
+    height: min(805.6px, calc(57.76px + 45.6vw));
+    transform: translateX(-50%);
+    background: url("/hero-background-16-9.webp") center bottom / cover no-repeat;
+    pointer-events: none;
+  }
+
+  body:has(.hero) main {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -30,13 +55,22 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid rgba(23, 37, 45, 0.12);
-  background: rgba(245, 243, 237, 0.94);
+  border-bottom: 0;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.00),
+      rgba(211, 201, 186, 0.00)
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.34'/%3E%3C/svg%3E");
+  background-blend-mode: normal, soft-light;
+  background-color: rgba(229, 223, 212, 0.00);
   backdrop-filter: blur(16px);
+  box-shadow: 0 6px 18px rgba(23, 37, 45, 0.12);
 }
 
 .site-header__inner {
-  width: min(1180px, calc(100% - 40px));
+  width: min(1600px, calc(100% - 40px));
   min-height: 76px;
   margin: 0 auto;
   padding: 19px 0 8px;
@@ -54,9 +88,10 @@ a {
   align-items: center;
   gap: 10px;
   flex: 0 0 auto;
-  font-size: 1.085rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
   font-weight: 750;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 .brand__mark {
@@ -88,6 +123,7 @@ a {
   padding: 9px 11px;
   border-radius: 9px;
   color: #52636b;
+  font-family: "Trebuchet MS", Arial, sans-serif;
   font-size: 0.94rem;
   font-weight: 650;
   white-space: nowrap;
@@ -101,11 +137,11 @@ a {
 }
 
 .hero {
-  width: min(1180px, calc(100% - 40px));
-  aspect-ratio: 3 / 1.8;
+  width: min(1600px, calc(100% - 40px));
+  aspect-ratio: 3 / 1.368;
   min-height: 0;
   margin: 0 auto;
-  padding: 42px 34px 34px;
+  padding: 32px 22px 24px;
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
@@ -113,8 +149,8 @@ a {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 28px;
-  background-color: #f5f3ed;
+  border-radius: 0;
+  background-color: transparent;
   background:
     linear-gradient(
       90deg,
@@ -122,8 +158,7 @@ a {
       rgba(245, 243, 237, 0.64) 30%,
       rgba(245, 243, 237, 0.20) 53%,
       rgba(245, 243, 237, 0.04) 72%
-    ),
-    url("/hero-background.webp") center 50% / cover no-repeat;
+    );
 }
 
 .hero::after {
@@ -193,7 +228,7 @@ a {
 }
 
 .catalog-menu {
-  padding: 26px max(20px, calc((100% - 1180px) / 2)) 30px;
+  padding: 26px max(20px, calc((100% - 1600px) / 2)) 30px;
   background: var(--surface);
 }
 
@@ -315,7 +350,7 @@ a {
 
   .hero {
     aspect-ratio: auto;
-    min-height: 560px;
+    min-height: 426px;
     padding: 64px 30px 34px;
     grid-template-columns: 1fr;
     gap: 44px;
@@ -323,10 +358,10 @@ a {
       linear-gradient(
         180deg,
         rgba(245, 243, 237, 0.97) 0%,
-        rgba(245, 243, 237, 0.72) 55%,
-        rgba(245, 243, 237, 0.22) 100%
+        rgba(245, 243, 237, 0.88) 55%,
+        rgba(245, 243, 237, 0.72) 100%
       ),
-      url("/hero-background.webp") center 50% / cover no-repeat;
+      url("/hero-background-5-4.webp") center 50% / cover no-repeat;
   }
 
   .menu-grid {
@@ -341,14 +376,58 @@ a {
 }
 
 @media (max-width: 620px) {
+  .site-header {
+    background:
+      linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.14),
+        transparent 55%,
+        rgba(255, 255, 255, 0.08)
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.38'/%3E%3C/svg%3E"),
+      var(--navy);
+    background-blend-mode: normal, soft-light, normal;
+    box-shadow: 0 8px 24px rgba(23, 37, 45, 0.22);
+  }
+
   .site-header__inner {
     min-height: 76px;
   }
 
   .main-nav {
     flex-basis: 100%;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, auto));
     min-width: 0;
+    gap: 4px;
+  }
+
+  .brand {
+    color: #fff;
+  }
+
+  .brand__mark {
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .main-nav a {
+    min-height: 34px;
+    padding: 6px 4px;
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.75rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .main-nav a:hover,
+  .main-nav a:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
   }
 
   .site-header__inner,
@@ -357,12 +436,24 @@ a {
   }
 
   .hero {
-    padding: 48px 22px 30px;
-    border-radius: 20px;
+    min-height: 0;
+    padding: 23px 22px 17px;
+    border-radius: 0;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 15vw, 4.8rem);
+    font-size: clamp(2rem, 10vw, 3.1rem);
+  }
+
+  .hero__lead {
+    margin-top: 16px;
+    color: #17252d;
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
 
   .menu-grid {
@@ -374,7 +465,7 @@ a {
   }
 
   .catalog-menu {
-    padding-top: 70px;
+    padding-top: 24px;
     padding-bottom: 80px;
   }
 }
