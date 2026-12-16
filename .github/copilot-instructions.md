@@ -16,10 +16,6 @@ When documentation conflicts with existing code:
 - Highlight the discrepancy.
 - Do not silently modify either documentation or code to resolve it.
   
-Do not rely on earlier chat context for project rules. If the
-documents conflict or are ambiguous, identify the conflict and
-ask before making a consequential change.
-
 If the task is not clear, ask for clarification. If the requirement 
 involves more than one feature, break it down into smaller tasks and 
 ask for confirmation before implementing each task.
