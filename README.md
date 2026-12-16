@@ -22,6 +22,8 @@ the login control remains aligned with the title. Below 1240 px, the header
 uses a two-row layout that keeps the login control aligned with the title.
 Until authentication is available, “My collection” remains visible but disabled
 in both the header and home-page card grid.
+The home-page hero background spans the full main container at every viewport
+width, while the content remains centered within the responsive layout.
 
 ## Database setup
 

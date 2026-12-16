@@ -17,31 +17,6 @@ body {
   margin: 0;
 }
 
-@media (min-width: 921px) {
-  body:has(.hero) {
-    position: relative;
-    isolation: isolate;
-  }
-
-  body:has(.hero)::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 50%;
-    z-index: 0;
-    width: min(1600px, calc(100% - 40px));
-    height: min(805.6px, calc(57.76px + 45.6vw));
-    transform: translateX(-50%);
-    background: url("/hero-background-16-9.webp") center bottom / cover no-repeat;
-    pointer-events: none;
-  }
-
-  body:has(.hero) main {
-    position: relative;
-    z-index: 1;
-  }
-}
-
 a {
   color: inherit;
   text-decoration: none;
@@ -181,7 +156,8 @@ a {
 }
 
 .hero {
-  width: min(1600px, calc(100% - 40px));
+  width: 100%;
+  max-width: 1600px;
   aspect-ratio: 3 / 1.368;
   min-height: 0;
   margin: 0 auto;
@@ -202,7 +178,8 @@ a {
       rgba(245, 243, 237, 0.64) 30%,
       rgba(245, 243, 237, 0.20) 53%,
       rgba(245, 243, 237, 0.04) 72%
-    );
+    ),
+    url("/hero-background-16-9.webp") center bottom / cover no-repeat;
 }
 
 .hero::after {
@@ -572,12 +549,12 @@ a {
     font-size: 0.56rem;
   }
 
-  .site-header__inner,
-  .hero {
+  .site-header__inner {
     width: min(100% - 28px, 1180px);
   }
 
   .hero {
+    width: 100%;
     min-height: 0;
     padding: 23px 22px 17px;
     border-radius: 0;
