@@ -24,6 +24,10 @@ Until authentication is available, “My collection” remains visible but disab
 in both the header and home-page card grid.
 The home-page hero background spans the full main container at every viewport
 width, while the content remains centered within the responsive layout.
+The header brand icon is served directly from `apps/web/public/brand-icon.png`
+without Next.js image optimization.
+The responsive hero background is scaled to fit the full hero area without
+cropping. A stronger left-side overlay keeps the hero text readable.
 
 ## Database setup
 

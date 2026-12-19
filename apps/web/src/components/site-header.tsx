@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/icons";
 
 const navigationItems = [
-  { label: "Countries & territories", href: "/browse/countries" },
+  { label: "Countries", href: "/browse/countries" },
   { label: "Currencies", href: "/browse/currencies" },
   { label: "Denominations", href: "/browse/denominations" },
   { label: "Issue years", href: "/browse/issue-years" },
@@ -29,8 +29,9 @@ export function SiteHeader() {
             <Image
               src="/brand-icon.png"
               alt=""
-              width={64}
-              height={40}
+              width={96}
+              height={96}
+              unoptimized
               priority
             />
           </span>

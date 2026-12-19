@@ -4,7 +4,7 @@ import { Icon } from "@/components/icons";
 
 const menuItems = [
   {
-    title: "Countries & territories",
+    title: "Countries",
     description:
       "Browse countries, territories and economic unions.",
     href: "/browse/countries",
