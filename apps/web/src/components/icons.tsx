@@ -74,8 +74,8 @@ export function Icon({ name, size = 24 }: IconProps) {
     case "login":
       return (
         <svg {...commonProps}>
-          <path d="M14 8l4 4-4 4M18 12H7" />
-          <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5" />
+        <circle cx="12" cy="8" r="5" />
+        <path d="M3 21c0-4.5 4-7 9-7s9 2.5 9 7" />
         </svg>
       );
     case "search":

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 import { Icon } from "@/components/icons";
@@ -36,11 +38,11 @@ const menuItems = [
     icon: "search" as const,
   },
   {
-    title: "My collection",
+    title: "My Collection",
     description: "Sign in to view your personal banknote collection.",
     href: "/collection",
     icon: "collection" as const,
-    disabled: true,
+    requiresLogin: true,
   },
 ];
 
@@ -50,11 +52,10 @@ export default function Home() {
       <section className="hero">
         <div className="hero__copy">
           <p className="eyebrow">Reference catalog & personal collection</p>
-          <h1>WORLD BANKNOTES CATALOG</h1>
+          <h1>BANKNOTES<br />CATALOG &<br />COLLECTION<br />MANAGEMENT</h1>
           <p className="hero__lead">
-            Explore banknotes by country, currency, denomination, and issue
-            year, manage your personal collection, and discover statistics for
-            both the catalog and your collection.
+            Browse paper money by country, currency, denomination or
+            year.<br />View detailed statistics for both the catalog and your collection.
           </p>
         </div>
 
@@ -73,11 +74,14 @@ export default function Home() {
 
         <div className="menu-grid">
           {menuItems.map((item) =>
-            item.disabled ? (
-              <div
-                className="menu-card menu-card--disabled"
+            item.requiresLogin ? (
+              <button
+                className="menu-card"
                 key={item.href}
-                aria-disabled="true"
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(new CustomEvent("open-login-dialog"))
+                }
               >
                 <span className="menu-card__icon">
                   <Icon name={item.icon} size={26} />
@@ -85,12 +89,11 @@ export default function Home() {
                 <span>
                   <strong>{item.title}</strong>
                   <span>{item.description}</span>
-                  <span className="menu-card__status">Sign-in required</span>
                 </span>
                 <span className="menu-card__arrow" aria-hidden="true">
-                  <Icon name="lock" size={18} />
+                  →
                 </span>
-              </div>
+              </button>
             ) : (
               <Link className="menu-card" href={item.href} key={item.href}>
                 <span className="menu-card__icon">
