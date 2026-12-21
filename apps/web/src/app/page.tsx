@@ -33,7 +33,7 @@ const menuItems = [
   {
     title: "Banknote search",
     description:
-      "Choose multiple filters to narrow the catalog. Search is coming next.",
+      "Choose multiple filters to narrow the catalog.",
     href: "/search",
     icon: "search" as const,
   },
@@ -58,18 +58,11 @@ export default function Home() {
             year.<br />View detailed statistics for both the catalog and your collection.
           </p>
         </div>
-
       </section>
 
       <section className="catalog-menu" aria-labelledby="catalog-menu-title">
         <div className="section-heading">
-          <div>
-            <h2 id="catalog-menu-title">Choose where to begin</h2>
-          </div>
-          <p>
-            Browse by country, currency, denomination, or issue year, use the
-            multi-filter search, or review your personal collection.
-          </p>
+          <h2 id="catalog-menu-title">Choose where to begin</h2>
         </div>
 
         <div className="menu-grid">

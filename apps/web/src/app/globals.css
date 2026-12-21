@@ -85,6 +85,7 @@ a {
   place-items: center;
   border-radius: 0px;
   overflow: hidden;
+  transition: width 0.3s ease, height 0.3s ease;
 }
 
 .brand__mark img {
@@ -112,8 +113,6 @@ a {
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
-
-/* Two-line stacked title with refined thickness */
 .brand-title {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   display: flex;
@@ -126,6 +125,7 @@ a {
   font-weight: 780;
   color: var(--green-dark);
   text-transform: uppercase;
+  transition: font-size 0.3s ease;
 }
 
 .brand-title-sub {
@@ -135,6 +135,7 @@ a {
   color: #7A6332;
   text-transform: uppercase;
   margin-top: 2px;
+  transition: font-size 0.3s ease;
 }
 
 .login-button {
@@ -148,7 +149,7 @@ a {
   border-radius: 10px;
   color: var(--foreground);
   background: rgba(255, 255, 255, 0.78);
-  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
@@ -162,6 +163,11 @@ a {
   background: var(--surface);
   transform: translateY(-1px);
 }
+
+.login-button svg {
+  width: 18px;
+}
+
 
 .login-dialog {
   width: min(420px, calc(100% - 32px));
@@ -237,32 +243,56 @@ a {
   min-width: max-content;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 52px;
   order: 2;
   margin-left: auto;
 }
 
 .main-nav__link {
-  padding: 9px 11px;
-  min-width: 112px;
+  padding: 9px 0px;
+  /*min-width: 112px;*/
   text-align: center;
   border: 0;
-  border-radius: 9px;
+  /* border-radius: 9px; */
   color: #42535b;
   background: transparent;
-  font-family: "Trebuchet MS", Arial, sans-serif;
-  font-size: 1.065rem;
-  font-weight: 650;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.06rem;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  position: relative;
+  display: inline-block; 
   transition: background 160ms ease, color 160ms ease;
 }
 
+.main-nav__link:hover {
+  color: var(--foreground);
+  text-shadow: #7e8283 1px 0 0;
+}
+
+/* Subtle gold underline indicator on hover */
+.main-nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--accent-dark);
+  transition: width 0.25s ease;
+}
+
+.main-nav__link:hover::after {
+  width: 100%;
+}
+
+/*
 .main-nav__link:hover,
 .main-nav__link:focus-visible {
   background: var(--surface);
   color: var(--foreground);
-}
+}*/
 
 .hero {
   width: 100%;
@@ -300,6 +330,7 @@ a {
 }
 
 .eyebrow {
+  max-width: 80%;
   margin: 0 0 18px;
   color: var(--accent-dark);
   font-size: 0.76rem;
@@ -318,7 +349,7 @@ a {
 .hero__lead {
   margin: 22px 0 0;
   color: #242d30;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-size: clamp(1.0rem, 1.5vw, 1.25rem);
   line-height: 1.65;
 }
 
@@ -370,7 +401,7 @@ a {
 
 .section-heading h2 {
   margin: 0;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(1.2rem, 3.5vw, 2.1rem);
   letter-spacing: -0.045em;
 }
 
@@ -507,6 +538,7 @@ a {
   }
 
   .site-header__inner {
+    padding: 12px 0 10px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -519,7 +551,7 @@ a {
     grid-column: 1 / -1;
     align-self: start;
     justify-content: flex-start;
-    margin-left: 0;
+    margin-left: 12px;
   }
 
   .hero {
@@ -538,7 +570,11 @@ a {
       ),
       url("/hero-background.webp") center bottom / 100% 110% no-repeat;
   }
-    
+  
+  .hero h1 {
+    font-size: clamp(1.6rem, 7vw, 3rem);
+  }
+
   .menu-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -551,24 +587,34 @@ a {
 }
 
 @media (max-width: 580px) {
+  .brand {
+    gap: 10;
+  }
+
+  .brand__mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  .brand-divider {
+    height: 46px;
+  }
+  .brand-title-main {
+    font-size: 1.2rem;
+  }
+
+  .brand-title-sub {
+    font-size: 1.05rem;
+  }
+
   .login-button {
-    width: 33px;
-    min-height: 33px;
-    padding: 0;
-    border-color: rgba(255, 255, 255, 0.38);
-    color: #fff;
-    background: rgba(255, 255, 255, 0.10);
-    order: 1;
+    min-height: 36px;
+    padding: 0 11px;
+    gap: 6px;
   }
 
-  .login-button:hover,
-  .login-button:focus-visible {
-    border-color: rgba(255, 255, 255, 0.72);
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  .login-button__label {
-    display: none;
+  .main-nav {
+    gap: 44px;
   }
 
   .hero {
@@ -595,10 +641,6 @@ a {
     margin-bottom: 12px;
   }
 
-  .hero h1 {
-    font-size: clamp(2rem, 10vw, 3.1rem);
-  }
-
   .hero__lead {
     margin-top: 16px;
     color: #1c252b;
@@ -621,17 +663,54 @@ a {
 }
 
 @media (max-width: 450px) {
-  .brand__mark {
-    display: none;
+  .site-header__inner {
+    padding: 10px 0 10px;
   }
 
   .brand {
-    gap: 0;
+    gap: 8px;
   }
 
-  .main-nav__link {
-    padding: 8px 10px;
-    min-width: 100px;
+  .brand__mark {
+    width: 50px;
+    height: 50px;
+  }
+
+  .brand-divider {
+    height: 44px;
+  }
+
+  .brand-title-main {
+    font-size: 1.1rem;
+  }
+
+  .brand-title-sub {
     font-size: 1.0rem;
   }
+
+  .login-button {
+    min-height: 32px;
+    padding: 0 8px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+  }
+
+  .login-button svg {
+    width: 16px;
+  }
+
+  .main-nav {
+    gap: 40px;
+  }
+
+
+  .main-nav__link {
+    padding: 8px 0px;
+    font-size: 1.0rem;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+}
 }

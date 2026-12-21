@@ -8,7 +8,7 @@ import { Icon } from "@/components/icons";
 
 const navigationItems = [
   { label: "Countries", href: "/browse/countries" },
-  { label: "Explore", href: "/browse/currencies" },
+  { label: " Browse ", href: "/browse/currencies" },
   { label: "My Collection", href: "/collection", requiresLogin: true },
 ];
 
@@ -63,7 +63,7 @@ export function SiteHeader() {
           aria-label="Log in"
           onClick={openLoginDialog}
         >
-          <Icon name="login" size={20} />
+          <Icon name="login"/>
           <span className="login-button__label">Log in</span>
         </button>
 
