@@ -31,7 +31,7 @@ const menuItems = [
     icon: "year" as const,
   },
   {
-    title: "Banknote search",
+    title: "Advanced search",
     description:
       "Choose multiple filters to narrow the catalog.",
     href: "/search",
@@ -39,7 +39,7 @@ const menuItems = [
   },
   {
     title: "My Collection",
-    description: "Sign in to view your personal banknote collection.",
+    description: "Track your personal banknote collection.",
     href: "/collection",
     icon: "collection" as const,
     requiresLogin: true,

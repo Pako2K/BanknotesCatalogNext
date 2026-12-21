@@ -9,6 +9,7 @@
 /*  --navy: #173b48;*/
   --border: #d8d5cc;
   --green-dark: #18362B;
+  --gold: #7A6332;
 }
 
 /* 
@@ -246,10 +247,11 @@ a {
   gap: 52px;
   order: 2;
   margin-left: auto;
+  transition: gap 0.3s ease;
 }
 
 .main-nav__link {
-  padding: 9px 0px;
+  padding: 9px 3px;
   /*min-width: 112px;*/
   text-align: center;
   border: 0;
@@ -263,7 +265,7 @@ a {
   cursor: pointer;
   position: relative;
   display: inline-block; 
-  transition: background 160ms ease, color 160ms ease;
+  transition: background 200ms ease, color 200ms ease, font-size 200ms ease;
 }
 
 .main-nav__link:hover {
@@ -287,12 +289,81 @@ a {
   width: 100%;
 }
 
-/*
-.main-nav__link:hover,
-.main-nav__link:focus-visible {
-  background: var(--surface);
-  color: var(--foreground);
-}*/
+.main-nav__item {
+  position: relative;
+  display: inline-block;
+}
+
+.main-nav__link--dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Keep the underline visible while the menu is open */
+.main-nav__link[aria-expanded="true"]::after {
+  width: 100%;
+}
+
+/* The top padding bridges the gap between button and panel,
+   so hover isn't lost when moving the mouse down to the menu */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: -3px;
+  z-index: 20;
+  min-width: 220px;
+  padding-top: 8px;
+}
+
+.dropdown__panel {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: 0 16px 40px rgba(24, 54, 43, 0.16);
+}
+
+.dropdown__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #42535b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 200ms ease, color 200ms ease, font-size 200ms ease;
+}
+
+.dropdown__link:hover,
+.dropdown__link:focus-visible {
+  color: var(--green-dark);
+  background: rgba(24, 54, 43, 0.07);
+  outline: none;
+}
+
+.dropdown__icon {
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  transition: color 140ms ease;
+}
+
+.dropdown__link:hover .dropdown__icon,
+.dropdown__link:focus-visible .dropdown__icon {
+  color: var(--green-dark);
+}
+
+.dropdown__divider {
+  height: 1px;
+  margin: 6px 8px;
+  background: rgba(24, 54, 43, 0.14);
+}
 
 .hero {
   width: 100%;
@@ -415,7 +486,7 @@ a {
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 16px;
 }
 
 .menu-card {
@@ -617,6 +688,20 @@ a {
     gap: 44px;
   }
 
+  .main-nav__link {
+    padding: 8px 3px;
+    font-size: 1rem;
+  }
+
+  .dropdown {
+    width: 210px;
+  }
+
+  .dropdown__link {
+    font-size: 0.88rem;
+  }
+
+
   .hero {
     width: 100%;
     min-height: 380px;
@@ -654,6 +739,10 @@ a {
 
   .menu-card {
     min-height: 0;
+  }
+
+  .menu-card strong {
+    font-size: 0.9rem;
   }
 
   .catalog-menu {
@@ -705,8 +794,18 @@ a {
 
 
   .main-nav__link {
-    padding: 8px 0px;
-    font-size: 1.0rem;
+    padding: 8px 3px;
+    font-size: 0.95rem;
+  }
+
+  .dropdown {
+    left: -5px;
+    min-width: 190px;
+  }
+
+  .dropdown__link {
+    font-size: 0.80rem;
+    padding: 8px 10px;
   }
 
   .eyebrow {

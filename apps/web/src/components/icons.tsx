@@ -1,8 +1,11 @@
-type IconName =
+export type IconName =
   | "banknote"
+  | "chevronDown"
+  | "chevronUp"
   | "collection"
   | "currency"
   | "denomination"
+  | "filter"
   | "globe"
   | "lock"
   | "login"
@@ -34,6 +37,32 @@ export function Icon({ name, size = 24 }: IconProps) {
           <rect x="2.5" y="5" width="19" height="14" rx="2" />
           <circle cx="12" cy="12" r="3.2" />
           <path d="M6 9h.01M18 15h.01" />
+        </svg>
+      );
+    case "chevronDown":
+      return (
+        <svg {...commonProps}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      );
+    case "chevronUp":
+      return (
+        <svg {...commonProps}>
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      );
+    case "filter":
+      return (
+        <svg {...commonProps}>
+          <line x1="4" y1="21" x2="4" y2="14" />
+          <line x1="4" y1="10" x2="4" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12" y2="3" />
+          <line x1="20" y1="21" x2="20" y2="16" />
+          <line x1="20" y1="12" x2="20" y2="3" />
+          <line x1="1" y1="14" x2="7" y2="14" />
+          <line x1="9" y1="8" x2="15" y2="8" />
+          <line x1="17" y1="16" x2="23" y2="16" />
         </svg>
       );
     case "collection":
@@ -74,8 +103,8 @@ export function Icon({ name, size = 24 }: IconProps) {
     case "login":
       return (
         <svg {...commonProps}>
-        <circle cx="12" cy="8" r="5" />
-        <path d="M3 21c0-4.5 4-7 9-7s9 2.5 9 7" />
+          <circle cx="12" cy="7.5" r="4.25" />
+          <path d="M2.75 20.25v-1.25C2.75 16.05 6.89 13.75 12 13.75s9.25 2.3 9.25 5.25v1.25" />
         </svg>
       );
     case "search":

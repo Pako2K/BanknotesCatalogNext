@@ -2,15 +2,97 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { Icon } from "@/components/icons";
+import { Icon, type IconName } from "@/components/icons";
 
-const navigationItems = [
-  { label: "Countries", href: "/browse/countries" },
-  { label: " Browse ", href: "/browse/currencies" },
-  { label: "My Collection", href: "/collection", requiresLogin: true },
+type BrowseItem =
+  | { label: string; href: string; icon: IconName }
+  | { divider: true };
+
+const browseItems: BrowseItem[] = [
+  { label: "By currency", href: "/browse/currency", icon: "currency" },
+  { label: "By denomination", href: "/browse/denomination", icon: "denomination" },
+  { label: "By issue year", href: "/browse/year", icon: "year" },
+  { divider: true },
+  { label: "Advanced search", href: "/browse/advanced-search", icon: "filter" },
 ];
+
+function BrowseMenu() {
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const open = hovered || pinned;
+
+  const close = () => {
+    setHovered(false);
+    setPinned(false);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeAll = () => {
+      setHovered(false);
+      setPinned(false);
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) closeAll();
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeAll();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div
+      className="main-nav__item"
+      ref={containerRef}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(false)}
+    >
+      <button
+        className="main-nav__link main-nav__link--dropdown"
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls="browse-dropdown"
+        onClick={() => (open ? close() : setPinned(true))}
+      >
+        Browse
+        <Icon name={open ? "chevronUp" : "chevronDown"} size={16} />
+      </button>
+
+      {open && (
+        <div className="dropdown" id="browse-dropdown">
+          <ul className="dropdown__panel">
+            {browseItems.map((item, index) =>
+              "divider" in item ? (
+                <li className="dropdown__divider" role="separator" key={index} />
+              ) : (
+                <li key={item.href}>
+                  <Link className="dropdown__link" href={item.href} onClick={close}>
+                    <span className="dropdown__icon">
+                      <Icon name={item.icon} size={18} />
+                    </span>
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function SiteHeader() {
   const loginDialogRef = useRef<HTMLDialogElement>(null);
@@ -63,27 +145,24 @@ export function SiteHeader() {
           aria-label="Log in"
           onClick={openLoginDialog}
         >
-          <Icon name="login"/>
+          <Icon name="login" />
           <span className="login-button__label">Log in</span>
         </button>
 
         <nav className="main-nav" aria-label="Primary navigation">
-          {navigationItems.map((item) =>
-            item.requiresLogin ? (
-              <button
-                className="main-nav__link"
-                key={item.href}
-                type="button"
-                onClick={openLoginDialog}
-              >
-                {item.label}
-              </button>
-            ) : (
-              <Link className="main-nav__link" key={item.href} href={item.href}>
-                {item.label}
-              </Link>
-            ),
-          )}
+          <Link className="main-nav__link" href="/browse/countries">
+            Countries
+          </Link>
+
+          <BrowseMenu />
+
+          <button
+            className="main-nav__link"
+            type="button"
+            onClick={openLoginDialog}
+          >
+            My Collection
+          </button>
         </nav>
       </div>
 
@@ -94,7 +173,6 @@ export function SiteHeader() {
             type="submit"
             aria-label="Close login window"
           >
-            ×
           </button>
           <p className="eyebrow">Account access</p>
           <h2>Log in</h2>
