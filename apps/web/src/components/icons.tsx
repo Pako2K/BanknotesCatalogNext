@@ -51,39 +51,42 @@ export function Icon({ name, size = 24 }: IconProps) {
           <path d="m18 15-6-6-6 6" />
         </svg>
       );
-    case "filter":
+    case "search":
       return (
         <svg {...commonProps}>
-          <line x1="4" y1="21" x2="4" y2="14" />
-          <line x1="4" y1="10" x2="4" y2="3" />
-          <line x1="12" y1="21" x2="12" y2="12" />
-          <line x1="12" y1="8" x2="12" y2="3" />
-          <line x1="20" y1="21" x2="20" y2="16" />
-          <line x1="20" y1="12" x2="20" y2="3" />
-          <line x1="1" y1="14" x2="7" y2="14" />
-          <line x1="9" y1="8" x2="15" y2="8" />
-          <line x1="17" y1="16" x2="23" y2="16" />
+          <line x1="5" y1="20" x2="5" y2="15" />
+          <line x1="5" y1="11" x2="5" y2="4" />
+          <line x1="12" y1="20" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12" y2="4" />
+          <line x1="19" y1="20" x2="19" y2="16" />
+          <line x1="19" y1="13" x2="19" y2="4" />
+          <line x1="3" y1="14" x2="7" y2="14" />
+          <line x1="10" y1="8" x2="14" y2="8" />
+          <line x1="17" y1="16" x2="21" y2="16" />
         </svg>
       );
     case "collection":
       return (
         <svg {...commonProps}>
-          <path d="M4 7.5h16M6 3.5h12l2 4v13H4v-13l2-4Z" />
-          <path d="M8 12h8M8 16h5" />
+          <rect x="3" y="4" width="19" height="16" rx="2" />
+          <path d="M19 12l-3.5-2L12 12V4a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v8z"/>
         </svg>
       );
     case "currency":
       return (
         <svg {...commonProps}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M15.2 8.4c-.8-.7-1.8-1-3-1-1.7 0-3 .8-3 2.1 0 3.2 6 1.5 6 4.8 0 1.4-1.3 2.3-3.2 2.3-1.3 0-2.5-.4-3.4-1.2M12 5.5v13" />
-        </svg>
+          <circle cx="8" cy="8" r="6"/>
+            <path d="M18.09 10.37A6 6 0 1 1 10.34 18"/>
+            <path d="M7 6h1v4"/>
+            <path d="m16.71 13.88.7.71-2.82 2.82"/>
+          </svg>
       );
     case "denomination":
       return (
         <svg {...commonProps}>
-          <path d="M5 4h14v16H5z" />
-          <path d="M8 8h8M8 12h8M8 16h5" />
+          <rect width="20" height="12" x="2" y="6" rx="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <path d="M6 12h.01M18 12h.01"/>
         </svg>
       );
     case "globe":
@@ -105,13 +108,6 @@ export function Icon({ name, size = 24 }: IconProps) {
         <svg {...commonProps}>
           <circle cx="12" cy="7.5" r="4.25" />
           <path d="M2.75 20.25v-1.25C2.75 16.05 6.89 13.75 12 13.75s9.25 2.3 9.25 5.25v1.25" />
-        </svg>
-      );
-    case "search":
-      return (
-        <svg {...commonProps}>
-          <circle cx="10.8" cy="10.8" r="6.8" />
-          <path d="m16 16 4.5 4.5" />
         </svg>
       );
     case "year":

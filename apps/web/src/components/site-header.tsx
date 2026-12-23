@@ -11,11 +11,11 @@ type BrowseItem =
   | { divider: true };
 
 const browseItems: BrowseItem[] = [
-  { label: "By currency", href: "/browse/currency", icon: "currency" },
-  { label: "By denomination", href: "/browse/denomination", icon: "denomination" },
-  { label: "By issue year", href: "/browse/year", icon: "year" },
+  { label: "By currency", href: "/browse/currencies", icon: "currency" },
+  { label: "By denomination", href: "/browse/denominations", icon: "denomination" },
+  { label: "By issue year", href: "/browse/issue-years", icon: "year" },
   { divider: true },
-  { label: "Advanced search", href: "/browse/advanced-search", icon: "filter" },
+  { label: "Advanced search", href: "/search", icon: "search" },
 ];
 
 function BrowseMenu() {
@@ -173,6 +173,7 @@ export function SiteHeader() {
             type="submit"
             aria-label="Close login window"
           >
+            x
           </button>
           <p className="eyebrow">Account access</p>
           <h2>Log in</h2>

@@ -4,46 +4,49 @@ import Link from "next/link";
 
 import { Icon } from "@/components/icons";
 
-const menuItems = [
+const browseCards = [
   {
     title: "Countries",
     description:
-      "Browse countries, territories and economic unions.",
+      "Countries, territories and monetary unions.",
     href: "/browse/countries",
     icon: "globe" as const,
   },
   {
     title: "Currencies",
-    description: "Explore banknotes by currency and its historical changes.",
+    description: "From dollars to dinars, past and present.",
     href: "/browse/currencies",
     icon: "currency" as const,
   },
   {
     title: "Denominations",
-    description: "Find notes by face value and currency unit.",
+    description: "Find notes by their face value.",
     href: "/browse/denominations",
     icon: "denomination" as const,
   },
   {
     title: "Issue years",
-    description: "Browse the catalog by the year a note was issued.",
+    description: "See what was issued in any year.",
     href: "/browse/issue-years",
     icon: "year" as const,
-  },
+  }
+];
+
+const toolsCards = [
   {
     title: "Advanced search",
     description:
-      "Choose multiple filters to narrow the catalog.",
+      "Combine multiple filters to find notes.",
     href: "/search",
     icon: "search" as const,
   },
   {
     title: "My Collection",
-    description: "Track your personal banknote collection.",
+    description: "Track the notes you own and your statistics.",
     href: "/collection",
     icon: "collection" as const,
     requiresLogin: true,
-  },
+  }
 ];
 
 export default function Home() {
@@ -61,47 +64,66 @@ export default function Home() {
       </section>
 
       <section className="catalog-menu" aria-labelledby="catalog-menu-title">
-        <div className="section-heading">
+        <div>
           <h2 id="catalog-menu-title">Choose where to begin</h2>
         </div>
 
-        <div className="menu-grid">
-          {menuItems.map((item) =>
-            item.requiresLogin ? (
+        <div className="menu-browse-grid">
+          {browseCards.map((item) =>
+            <Link className="menu-card" href={item.href} key={item.href}>
+              <div className="menu-card__icon-wrapper">
+                <span className="menu-card__icon">
+                  <Icon name={item.icon} size={26} />
+                </span>
+                <span className="menu-card__arrow" aria-hidden="true">
+                  →
+                </span>
+              </div>
+              <strong>{item.title}</strong>
+              <span className="menu-card__description">{item.description}</span>
+            </Link>
+            )
+          }
+        </div>
+
+        <div className="menu-tools-grid">
+          {toolsCards.map((item) => {
+            const cardContent = (
+              <div className="menu-card__tools-wrapper">
+                <span className="menu-card__icon">
+                  <Icon name={item.icon} size={26} />
+                </span>
+                <span className="menu-card__text-content">
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
+                </span>
+                <span className="menu-card__arrow" aria-hidden="true">
+                  {item.requiresLogin ? (
+                    <Icon name="lock" size={22} />
+                  ) : (
+                    "→"
+                  )}
+                </span>
+              </div>
+            );
+
+            return item.requiresLogin ? (
               <button
-                className="menu-card"
+                className="menu-card menu-card__locked"
                 key={item.href}
                 type="button"
                 onClick={() =>
                   window.dispatchEvent(new CustomEvent("open-login-dialog"))
                 }
               >
-                <span className="menu-card__icon">
-                  <Icon name={item.icon} size={26} />
-                </span>
-                <span>
-                  <strong>{item.title}</strong>
-                  <span>{item.description}</span>
-                </span>
-                <span className="menu-card__arrow" aria-hidden="true">
-                  →
-                </span>
+                {cardContent}
               </button>
             ) : (
               <Link className="menu-card" href={item.href} key={item.href}>
-                <span className="menu-card__icon">
-                  <Icon name={item.icon} size={26} />
-                </span>
-                <span>
-                  <strong>{item.title}</strong>
-                  <span>{item.description}</span>
-                </span>
-                <span className="menu-card__arrow" aria-hidden="true">
-                  →
-                </span>
+                {cardContent}
               </Link>
-            ),
-          )}
+            );
+          })}
         </div>
       </section>
     </main>
