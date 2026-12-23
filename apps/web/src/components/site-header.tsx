@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { Icon, type IconName } from "@/components/icons";
 
+import "./site-header.css";
+
 type BrowseItem =
   | { label: string; href: string; icon: IconName }
   | { divider: true };
@@ -15,7 +17,7 @@ const browseItems: BrowseItem[] = [
   { label: "By denomination", href: "/browse/denominations", icon: "denomination" },
   { label: "By issue year", href: "/browse/issue-years", icon: "year" },
   { divider: true },
-  { label: "Advanced search", href: "/search", icon: "search" },
+  { label: "Advanced search", href: "/search", icon: "filter" },
 ];
 
 function BrowseMenu() {
@@ -173,7 +175,7 @@ export function SiteHeader() {
             type="submit"
             aria-label="Close login window"
           >
-            x
+            ×
           </button>
           <p className="eyebrow">Account access</p>
           <h2>Log in</h2>

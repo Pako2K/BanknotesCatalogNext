@@ -1,0 +1,150 @@
+/* 
+    Responsive Layouts. Breakpoints summary 
+    ----------------------------------------
+    0.  1241px and above:   3-column layout     large desktops              Single row header
+    1.  1240px - 921px:     3-column layout     desktop and large tablets   Single row header
+    2.  920px - 581px:      2-column layout     tablets                     Double row header; menu moves to second row
+    3.  580px - 451px:      1-column layout     mobile devices              Double row header; menu moves to second row
+    4.  450px and below:    1-column layout     small mobile devices        Double row header; menu moves to second row
+*/
+
+/*  DESKTOPS AND BIG SCREENS  */
+/******************************/
+.hero {
+  width: 100%;
+  max-width: 1600px;
+  aspect-ratio: 3 / 1.368;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 32px 22px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 72px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: transparent;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(245, 243, 237, 0.90) 0%,
+      rgba(245, 243, 237, 0.80) 25%,
+      rgba(245, 243, 237, 0.35) 50%,
+      rgba(245, 243, 237, 0.12) 75%
+    ),
+    url("/hero-background.webp") center bottom / 100% 110% no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.eyebrow {
+  max-width: 80%;
+  margin: 0 0 18px;
+  color: var(--accent-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  line-height: 0.94;
+  letter-spacing: 0.005em;
+}
+
+.hero__lead {
+  margin: 22px 0 0;
+  color: #242d30;
+  font-size: clamp(1.0rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
+}
+
+@media (max-width: 1240px) {
+  .hero {
+    background:
+      linear-gradient(
+      90deg,
+      rgba(245, 243, 237, 0.90) 20%,
+      rgba(245, 243, 237, 0.80) 45%,
+      rgba(245, 243, 237, 0.35) 65%,
+      rgba(245, 243, 237, 0.12) 80%
+      ),
+      url("/hero-background.webp") center bottom / 100% 110% no-repeat;
+  }
+}
+
+/*  LAPTOPS AND SMALL SCREENS  */
+/*******************************/
+@media (max-width: 920px) {
+  .hero {
+    aspect-ratio: 3 / 1.368;
+    min-height: 380px;
+    padding: 64px 30px 34px;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(245, 243, 237, 0.90) 20%,
+        rgba(245, 243, 237, 0.80) 50%,
+        rgba(245, 243, 237, 0.45) 70%,
+        rgba(245, 243, 237, 0.20) 90%
+      ),
+      url("/hero-background.webp") center bottom / 100% 110% no-repeat;
+  }
+  
+  .hero h1 {
+    font-size: clamp(1.6rem, 7vw, 3rem);
+  }
+}
+
+/*  BIG MOBILE DEVICES  */
+/************************/
+@media (max-width: 580px) {
+  .hero {
+    width: 100%;
+    min-height: 380px;
+    padding: 23px 22px 17px;
+    border-radius: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(245, 243, 237, 0.90) 0%,
+        rgba(245, 243, 237, 0.80) 48%,
+        rgba(245, 243, 237, 0.55) 72%,
+        rgba(245, 243, 237, 0.30) 100%
+      ),
+      url("/hero-background-narrow.webp") center bottom / 100% 110% no-repeat;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .hero__lead {
+    max-width: 85%;
+    margin-top: 16px;
+    color: #1c252b;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+/* SMALL MOBILE DEVICES */
+/************************/
+@media (max-width: 450px) {
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+}

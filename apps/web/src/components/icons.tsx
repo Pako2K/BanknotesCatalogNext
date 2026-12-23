@@ -5,11 +5,10 @@ export type IconName =
   | "collection"
   | "currency"
   | "denomination"
-  | "filter"
   | "globe"
   | "lock"
   | "login"
-  | "search"
+  | "filter"
   | "year";
 
 type IconProps = {
@@ -51,7 +50,7 @@ export function Icon({ name, size = 24 }: IconProps) {
           <path d="m18 15-6-6-6 6" />
         </svg>
       );
-    case "search":
+    case "filter":
       return (
         <svg {...commonProps}>
           <line x1="5" y1="20" x2="5" y2="15" />
