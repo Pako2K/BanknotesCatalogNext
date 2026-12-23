@@ -5,11 +5,12 @@ export default function Hero() {
     <section className="hero">
       <div className="hero__copy">
         <p className="eyebrow">Reference catalog & personal collection</p>
-        <h1>BANKNOTES<br />CATALOG &<br />COLLECTION<br />MANAGEMENT</h1>
+        <h1>Explore the world’s <br />paper money</h1>
         <p className="hero__lead">
-          Browse paper money by country, currency, denomination or
-          year.<br />View detailed statistics for both the catalog and your collection.
+          Browse banknotes by country, currency,<br /> denomination or year.<br /> 
+          Build your collection and follow its statistics.
         </p>
       </div>
-    </section>);
+    </section>
+  );
 }

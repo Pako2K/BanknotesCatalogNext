@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 
+import { Inter, Source_Serif_4 } from "next/font/google";
+
 import { SiteHeader } from "@/components/site-header";
 
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-ui" });
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-heading" });
 
 export const metadata: Metadata = {
   icons: {
@@ -18,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
       <body>
         <SiteHeader />
         {children}
