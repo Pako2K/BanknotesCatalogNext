@@ -4,9 +4,9 @@ import { PlaceholderPage } from "@/components/placeholder-page";
 
 const categories = {
   countries: {
-    title: "Countries & territories",
+    title: "Countries & Territories",
     description:
-      "Browse countries, territories and economic unions.",
+      "Browse countries, territories and monetary unions.",
   },
   currencies: {
     title: "Currencies",

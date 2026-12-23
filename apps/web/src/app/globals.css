@@ -246,7 +246,7 @@ a {
 }
 
 .placeholder-page {
-  min-height: calc(100vh - 76px);
+  min-height: calc(100vh - 72px);
   padding: 80px 20px;
   display: grid;
   place-items: center;
