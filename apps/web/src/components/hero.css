@@ -1,52 +1,25 @@
-/* 
-    Responsive Layouts. Breakpoints summary 
-    ----------------------------------------
-    0.  1241px and above:   3-column layout     large desktops              Single row header
-    1.  1240px - 921px:     3-column layout     desktop and large tablets   Single row header
-    2.  920px - 581px:      2-column layout     tablets                     Double row header; menu moves to second row
-    3.  580px - 451px:      1-column layout     mobile devices              Double row header; menu moves to second row
-    4.  450px and below:    1-column layout     small mobile devices        Double row header; menu moves to second row
-*/
-
 /*  DESKTOPS AND BIG SCREENS  */
 /******************************/
 .hero {
+  width: 100%;
   max-width: calc(var(--page-max) + 2 * var(--page-pad));
-  aspect-ratio: 3 / 1.368;
+  aspect-ratio: 2.15 / 1;
   margin: 0 auto;
   padding: 32px var(--page-pad) 24px;
   display: grid;
-  grid-template-columns: 1fr;
   align-items: center;
-  gap: 72px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 0;
-  background-color: transparent;
   background:
-    linear-gradient(
-      90deg,
-      rgba(245, 243, 237, 0.90) 0%,
-      rgba(245, 243, 237, 0.80) 25%,
+    linear-gradient(90deg,
+      rgba(245, 243, 237, 0.92) 0%,
+      rgba(245, 243, 237, 0.82) 25%,
       rgba(245, 243, 237, 0.35) 50%,
-      rgba(245, 243, 237, 0.12) 75%
-    ),
-    url("/hero-background-v2.webp") center bottom / 100% 110% no-repeat;
-  transition: min-height 0.5s ease;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgba(255, 255, 255, 0.08);
+      rgba(245, 243, 237, 0) 75%),
+    url("/hero-background.webp") center 60% / cover no-repeat;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.3rem, 3.85vw, 3.8rem);
+  font-size: clamp(2rem, 3.9vw, 3.8rem);
   line-height: 1.05;
   letter-spacing: -0.01em;
   max-width: 19ch;
@@ -54,8 +27,8 @@
 
 .hero__lead {
   margin: 24px 0 0;
-  color:var(--foreground);
-  font-size: clamp(1.0rem, 1.5vw, 1.25rem);
+  color: var(--foreground);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
   line-height: 1.65;
   max-width: 34ch;
 }
@@ -63,14 +36,12 @@
 @media (max-width: 1240px) {
   .hero {
     background:
-      linear-gradient(
-      90deg,
-      rgba(245, 243, 237, 0.90) 20%,
-      rgba(245, 243, 237, 0.80) 45%,
-      rgba(245, 243, 237, 0.35) 65%,
-      rgba(245, 243, 237, 0.12) 80%
-      ),
-      url("/hero-background-v2.webp") center bottom / 100% 110% no-repeat;
+      linear-gradient(90deg,
+        rgba(245, 243, 237, 0.92) 20%,
+        rgba(245, 243, 237, 0.82) 45%,
+        rgba(245, 243, 237, 0.35) 65%,
+        rgba(245, 243, 237, 0) 80%),
+      url("/hero-background.webp") center 60% / cover no-repeat;
   }
 }
 
@@ -78,20 +49,15 @@
 /*******************************/
 @media (max-width: 920px) {
   .hero {
-    aspect-ratio: 3 / 1.368;
-    min-height: 320px;
+    min-height: 380px;
     padding: 48px var(--page-pad) 32px;
-    grid-template-columns: 1fr;
-    gap: 44px;
     background:
-      linear-gradient(
-        90deg,
-        rgba(245, 243, 237, 0.90) 20%,
-        rgba(245, 243, 237, 0.80) 50%,
+      linear-gradient(90deg,
+        rgba(245, 243, 237, 0.92) 20%,
+        rgba(245, 243, 237, 0.82) 50%,
         rgba(245, 243, 237, 0.45) 70%,
-        rgba(245, 243, 237, 0.20) 90%
-      ),
-      url("/hero-background-v2.webp") center bottom / 100% 110% no-repeat;
+        rgba(245, 243, 237, 0.1) 90%),
+      url("/hero-background.webp") center 60% / cover no-repeat;
   }
 }
 
@@ -99,18 +65,20 @@
 /************************/
 @media (max-width: 580px) {
   .hero {
-    min-height: 300px;
-    padding: 24px var(--page-pad) 16px;
-    border-radius: 0;
+    aspect-ratio: auto;
+    min-height: 0;
+    align-content: start;
+    padding: 24px var(--page-pad) 70vw;
     background:
-      linear-gradient(
-        90deg,
-        rgba(245, 243, 237, 0.90) 0%,
-        rgba(245, 243, 237, 0.80) 48%,
-        rgba(245, 243, 237, 0.55) 72%,
-        rgba(245, 243, 237, 0.30) 100%
-      ),
-      url("/hero-background-v2.webp") center bottom / 100% 120% no-repeat;
+      linear-gradient(180deg,
+        var(--background) calc(100% - 85vw),
+        rgba(245, 243, 237, 0) calc(100% - 52vw)),
+      url("/hero-background-narrow.webp") center  / 100% auto no-repeat,
+      var(--background);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.7rem, 3.5vw, 3.8rem);
   }
 
   .hero__lead {
@@ -119,6 +87,3 @@
     line-height: 1.5;
   }
 }
-
-
-  
