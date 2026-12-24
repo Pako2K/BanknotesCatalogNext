@@ -11,7 +11,7 @@ const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-heading" })
 
 export const metadata: Metadata = {
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon_64x64.png",
   },
   title: {
     default: "WORLD BANKNOTES CATALOG",
