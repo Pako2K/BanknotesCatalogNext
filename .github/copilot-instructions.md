@@ -9,6 +9,7 @@ At the start of every new chat, before answering or changing files:
    - `docs/database/database-design.md`
    - `docs/database/database-operations.md`
 5. If the task touches `apps/web`, read `apps/web/AGENTS.md`.
+6. If the task touches `banknotes-api`, read `banknotes-api/AGENTS.md`.
 
 All those documents are authoritative.
 

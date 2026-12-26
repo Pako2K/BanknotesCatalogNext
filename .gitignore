@@ -10,6 +10,23 @@ coverage/
 .env
 .env.*
 
+# Python Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Test cache
+.pytest_cache/
+
+# Python package metadata
+*.egg-info/
+
+# Python build artefacts
+build/
+dist/
+
 # Local database files and backups
 database/local/
 database/backups/

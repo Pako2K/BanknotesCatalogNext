@@ -11,9 +11,12 @@ A web-first catalog and personal collection manager. See [plan.md](./plan.md) fo
 - `database/provision.psql` — creates an environment database, roles, and base schema.
 - `database/migrations/` — ordered SQL files for tables, keys, relations, and later schema changes.
 - `database/seeds/` — optional synthetic development data only.
+- `banknotes-api/` — Python 3.12+ / FastAPI REST service providing internal JSON read/write access to PostgreSQL with in-memory TTL caching.
 - `docs/` — architecture, database design, and operational documentation.
 
 The clients should use server/API boundaries for data access. Keep database access and credentials on the server; do not put real user data, credentials, database files, or unlicensed catalog content in Git.
+
+### Web UI layout & behavior
 
 The current web header provides a persistent login entry. On mobile it appears
 beside the brand so the catalog navigation keeps its two-row layout. On screens
@@ -33,3 +36,13 @@ cropping. A stronger left-side overlay keeps the hero text readable.
 ## Database setup
 
 The portable PostgreSQL provisioning script and instructions are in [docs/database-operations.md](./docs/database/database-operations.md). Run it once per environment to create the database, roles, and `app` schema, then apply the initial schema migration. See [docs/database/database-design.md](./docs/database/database-design.md) for the MVP tables and relationships.
+
+## API module
+
+The internal backend data service lives in `banknotes-api/` and serves trusted client backends (`apps/web/`, `apps/console/`, `apps/mobile/`) over `/banknotes-catalog/api/v1/...`:
+
+- **Tech stack:** Python 3.12+, FastAPI (async), Pydantic v2, Psycopg 3 (`AsyncConnectionPool`), and `cachetools` (`TTLCache`) for sub-millisecond in-memory read caching.
+- **Service-to-service authentication:** All `/banknotes-catalog/api/v1/...` routes require a valid `X-API-Key` header matching `INTERNAL_API_KEY`. End-users never call `/banknotes-catalog` directly.
+- **Database role boundary:** `banknotes-api/` connects exclusively with the runtime application role (`banknotes_dev_app` or `banknotes_prod_app`), never a `*_migrator` role.
+- **Documentation:** See [banknotes-api/README.md](./banknotes-api/README.md) for API architecture and coding rules, and [docs/banknotes-api/banknotes-api-operations.md](./docs/banknotes-api/banknotes-api-operations.md) for setup, environment variables, and running the service.
+
