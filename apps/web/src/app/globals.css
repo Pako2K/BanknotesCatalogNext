@@ -105,9 +105,22 @@ a {
   line-height: 1.65;
 }
 
+/*  PAGE BANNERS: the image starts behind the site header  */
+:root {
+  --header-height: 73px;
+}
+
+header.page-banner {
+  margin: calc(-1 * var(--header-height)) calc(-1 * var(--page-pad)) 0;
+  padding: calc(var(--header-height) + 12px) var(--page-pad) 16px;
+}
+
 /*  TABLETS  */
 /*************/
 @media (max-width: 760px) {
+  :root {
+    --header-height: 65px;
+  }
 }
 
 /*  BIG MOBILE DEVICES (2x2 Bento Grid)  */

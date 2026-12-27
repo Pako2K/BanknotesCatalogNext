@@ -118,6 +118,8 @@ export function SiteHeader() {
     pathname.startsWith("/search");
   const isCollectionActive = pathname.startsWith("/collection");
 
+  const isOverBanner = pathname.startsWith("/browse/");
+
   const openLoginDialog = () => {
     const dialog = loginDialogRef.current;
     if (!dialog) return;
@@ -136,7 +138,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${isOverBanner ? "site-header--over-banner" : ""}`}>
       <div className="site-header__inner">
         <Link
           className="brand"

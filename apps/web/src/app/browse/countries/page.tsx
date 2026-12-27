@@ -6,7 +6,7 @@ import { CountriesView } from "@/components/countries/countries-view";
 import { getContinents, getGeographicEntities } from "@/lib/banknotes-api/client";
 import { parseFilters, type SearchParams } from "@/lib/countries/filters";
 
-import "@/components/countries/countries.css";
+import "./countries.css";
 
 export const metadata: Metadata = { title: "Countries & Territories" };
 
@@ -51,7 +51,7 @@ export default function CountriesPage({
   return (
     <main className="countries-page">
       {/* Admin actions (e.g. "Add country") go at the right end of this header. */}
-      <header className="countries-header">
+      <header className="page-banner countries-header">
         <div>
           <h1>Countries &amp; Territories</h1>
           <p>Countries, territories and monetary unions.</p>

@@ -334,6 +334,32 @@ main-nav__link--active {
   background: rgba(24, 54, 43, 0.14);
 }
 
+/*  OVER A PAGE BANNER (browse pages)  */
+.site-header--over-banner {
+  border-bottom-color: transparent;
+  background: linear-gradient(180deg,
+    rgba(245, 243, 237, 0.94) 70%,
+    rgba(245, 243, 237, 0.75));
+  background-origin: border-box;
+  backdrop-filter: blur(2px);
+  box-shadow: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header--over-banner {
+    animation: header-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+
+@keyframes header-solid {
+  to {
+    background-color: var(--background);
+    box-shadow: 0 4px 16px rgba(23, 37, 45, 0.07);
+  }
+}
+
 /*  COMPACT DESKTOP / SMALL LAPTOP (761px – 960px)  */
 /****************************************************/
 @media (max-width: 960px) and (min-width: 761px) {
@@ -430,4 +456,3 @@ main-nav__link--active {
     letter-spacing: 0.2em;
   }
 }
-
