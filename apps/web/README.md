@@ -41,3 +41,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Banknotes API connection
+
+The Countries pages read from `banknotes-api`. Start the API, copy
+`.env.example` to `.env.local` and set the URL and the API's `INTERNAL_API_KEY`.
+The key is used only on the server.
+
+## Countries page
+
+`/browse/countries` lists geographic entities and filters them by continent
+(`?continent=<code>`). Entities with two continents appear under both.
+The continent filter in `src/components/continent-filter/` is shared, for reuse
+by other pages. `/browse/countries/[id]` is a placeholder for the country details.
+See `src/lib/countries/filters.ts` for how to add filters.
+
+## Tests
+
+`npm test` runs the unit tests in `tests/` with Node's built-in runner (Node 22.18 or later).

@@ -3,11 +3,6 @@ import { notFound } from "next/navigation";
 import { PlaceholderPage } from "@/components/placeholder-page";
 
 const categories = {
-  countries: {
-    title: "Countries & Territories",
-    description:
-      "Browse countries, territories and monetary unions.",
-  },
   currencies: {
     title: "Currencies",
     description:

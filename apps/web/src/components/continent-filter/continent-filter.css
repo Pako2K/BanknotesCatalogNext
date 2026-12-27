@@ -1,0 +1,109 @@
+/* One colour per continent, used by the lists (the navigation bar is one colour).
+   Any element with data-continent can use --continent and --continent-tint. */
+[data-continent] {
+  --continent: var(--primary);
+  --continent-tint: var(--primary-tint);
+}
+[data-continent="africa"] { --continent: #a84e14; --continent-tint: #fbebdc; }
+[data-continent="north_america"] { --continent: #1f6391; --continent-tint: #e2eff8; }
+[data-continent="south_america"] { --continent: #24764a; --continent-tint: #e1f2e7; }
+[data-continent="asia"] { --continent: #a8324a; --continent-tint: #fae5e8; }
+[data-continent="europe"] { --continent: #5d478f; --continent-tint: #ede8f7; }
+[data-continent="oceania"] { --continent: #0b7378; --continent-tint: #ddf1f1; }
+
+/* A single dark green navigation bar */
+.continent-filter ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 6px;
+  background: var(--primary);
+  list-style: none;
+}
+
+.continent-filter__tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 52px;
+  padding: 6px;
+  color: var(--on-primary-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+/* Marker under the hovered and the selected entry */
+.continent-filter__tile::after {
+  content: "";
+  position: absolute;
+  right: 50%;
+  bottom: 6px;
+  left: 50%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--highlight);
+  transition: left 200ms ease, right 200ms ease;
+}
+
+.continent-filter__tile:hover {
+  color: var(--on-primary);
+}
+
+.continent-filter__tile:hover::after,
+.continent-filter__tile[aria-current]::after {
+  right: 30%;
+  left: 30%;
+}
+
+.continent-filter__tile:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: -4px;
+}
+
+.continent-filter__tile[aria-current] {
+  color: var(--highlight);
+  background: var(--primary-raised);
+  font-weight: 750;
+}
+
+.continent-filter__count {
+  color: var(--on-primary-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .continent-filter ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 4px;
+  }
+
+  .continent-filter__tile {
+    min-height: 42px;
+    border-radius: 0.5rem;
+    font-size: 0.82rem;
+    gap: 5px;
+  }
+
+  .continent-filter__tile::after {
+    bottom: 3px;
+  }
+}
+
+/* No room for the figures on small phones */
+@media (max-width: 450px) {
+  .continent-filter__count {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continent-filter__tile::after {
+    transition: none;
+  }
+}

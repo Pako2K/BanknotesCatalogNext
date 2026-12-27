@@ -1,0 +1,205 @@
+/* Uses the home page palette, fonts, hero image and card style. */
+.countries-page {
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+  margin: 0 auto;
+  padding: 0 var(--page-pad) 64px;
+}
+
+/* A short slice of the home hero: the skyline behind the title */
+.countries-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 120px;
+  margin: 0px 0 0px;
+  padding: 20px clamp(16px, 3vw, 36px);
+  
+  background:
+    linear-gradient(90deg,
+      rgba(240, 238, 232, 0.95) 30%,
+      rgba(235, 233, 227, 0.75) 50%,
+      rgba(235, 233, 227, 0.35) 75%),
+    url("/hero-background.webp") center 34% / cover no-repeat;
+}
+
+.countries-header h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.countries-header p {
+  margin: 8px 0 0;
+  max-width: 34ch;
+}
+
+.countries-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.countries-results {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.countries-results h2,
+.country-stats h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.countries-results a {
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.country-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Same card treatment as the home menu */
+.country-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+  transition: border 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.country-row:hover,
+.country-row:focus-visible {
+  border-color: var(--continent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.12);
+}
+
+.country-row__flag {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 48px;
+  border: 1px dashed var(--continent);
+  border-radius: 6px;
+  color: var(--continent);
+  background: var(--continent-tint);
+}
+
+.country-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.country-row__text strong {
+  font-family: var(--font-heading), serif;
+  font-size: 1.15rem;
+}
+
+.country-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.country-row__code {
+  margin-right: 4px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.country-row__continent {
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--continent);
+  background: var(--continent-tint);
+}
+
+.country-row__arrow {
+  color: var(--continent);
+  font-size: 1.2rem;
+}
+
+/* Dark green panel, like the "My Collection" card on the home page */
+.country-stats {
+  padding: 20px;
+  border-radius: 0.75rem;
+  color: var(--on-primary-muted);
+  background: var(--primary);
+  font-size: 0.88rem;
+}
+
+.country-stats h2 {
+  color: var(--highlight);
+}
+
+.countries-message {
+  margin: 0;
+  padding: 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .countries-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .countries-header {
+    min-height: 0;
+    margin: 0px 0 12px;
+    padding: 14px;
+    background:
+      linear-gradient(90deg,
+        rgba(240, 238, 232, 0.95) 45%,
+        rgba(235, 233, 227, 0.35)),
+      url("/hero-background.webp") center 34% / cover no-repeat;
+  }
+
+  /* The title alone keeps the header small */
+  .countries-header p {
+    display: none;
+  }
+
+  .countries-layout {
+    margin-top: 20px;
+  }
+
+  .country-row {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .country-row__flag {
+    width: 56px;
+    height: 38px;
+  }
+}
