@@ -6,6 +6,7 @@ export type IconName =
   | "currency"
   | "denomination"
   | "globe"
+  | "home"
   | "lock"
   | "login"
   | "filter"
@@ -94,6 +95,13 @@ export function Icon({ name, size = 24 }: IconProps) {
         <svg {...commonProps}>
           <circle cx="12" cy="12" r="9" />
           <path d="M3.5 12h17M12 3c2.2 2.4 3.4 5.4 3.4 9S14.2 18.6 12 21c-2.2-2.4-3.4-5.4-3.4-9S9.8 5.4 12 3Z" />
+        </svg>
+      );
+    case "home":
+      return (
+        <svg {...commonProps}>
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
         </svg>
       );
     case "lock":

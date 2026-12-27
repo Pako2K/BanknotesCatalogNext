@@ -1,59 +1,45 @@
-/* 
-    Responsive Layouts. Breakpoints summary 
-    ----------------------------------------
-    0.  1241px and above:   3-column layout     large desktops              Single row header
-    1.  1240px - 921px:     3-column layout     desktop and large tablets   Single row header
-    2.  920px - 581px:      2-column layout     tablets                     Double row header; menu moves to second row
-    3.  580px - 451px:      1-column layout     mobile devices              Double row header; menu moves to second row
-    4.  450px and below:    1-column layout     small mobile devices        Double row header; menu moves to second row
-*/
-
-/*  DESKTOPS AND BIG SCREENS  */
-/******************************/
+/*  DESKTOPS AND BIG SCREENS (> 760px)  */
+/***************************************/
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  border-bottom: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(226, 222, 211, 0.7);
   background:
     linear-gradient(
       115deg,
       rgba(255, 255, 255, 0.00),
       rgba(211, 201, 186, 0.00)
     ),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.34'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.34'/%3E%3C/svg%3E");
   background-blend-mode: normal, soft-light;
-  background-color:rgba(245, 243, 237, 0.9);
+  background-color: rgba(245, 243, 237, 0.92);
   backdrop-filter: blur(16px);
-  box-shadow: 0 6px 18px rgba(23, 37, 45, 0.12);
+  box-shadow: 0 4px 16px rgba(23, 37, 45, 0.07);
 }
 
 .site-header__inner {
-  padding: 10px max(var(--page-pad), calc((100% - var(--page-max)) / 2)) 14px;
+  padding: 12px max(var(--page-pad), calc((100% - var(--page-max)) / 2));
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  align-content: center;
   justify-content: space-between;
-  column-gap: 32px;
-  row-gap: 4px;
+  column-gap: 24px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   flex: 0 0 auto;
 }
 
 .brand__mark {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
-  border-radius: 0px;
   overflow: hidden;
-  transition: width 0.3s ease, height 0.3s ease;
+  transition: width 0.25s ease, height 0.25s ease;
 }
 
 .brand__mark img {
@@ -63,22 +49,22 @@
 }
 
 .brand-divider {
-    position: relative;
-    width: 1px;
-    height: 50px;
-    background-color: rgba(24, 24, 24, 0.5);
-    flex-shrink: 0;
+  position: relative;
+  width: 1px;
+  height: 44px;
+  background-color: rgba(24, 24, 24, 0.35);
+  flex-shrink: 0;
 }
 
 .brand-divider::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 5px;
-    height: 5px;
-    background-color: var(--primary);
-    transform: translate(-50%, -50%) rotate(45deg);
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background-color: var(--primary);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .brand-title {
@@ -88,53 +74,54 @@
 }
 
 .brand-title-main {
-  font-size: 1.4rem;
+  font-size: 1.32rem;
   font-weight: 780;
   color: var(--primary);
   text-transform: uppercase;
-  transition: font-size 0.3s ease;
+  transition: font-size 0.25s ease;
 }
 
 .brand-title-sub {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.3em;
   color: var(--accent);
   text-transform: uppercase;
   margin-top: 2px;
-  transition: font-size 0.3s ease;
+  transition: font-size 0.25s ease;
 }
 
 .login-button {
-  min-height: 42px;
+  min-height: 40px;
   padding: 0 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 999px;
   color: var(--foreground);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.85);
   font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 650;
   cursor: pointer;
   order: 3;
-  transition: background 160ms ease, border 160ms ease, transform 160ms ease;
+  flex-shrink: 0;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
 .login-button:hover,
 .login-button:focus-visible {
-  border-color: var(--border-strong);
+  border-color: var(--primary);
   background: var(--surface);
   transform: translateY(-1px);
 }
 
 .login-button svg {
   width: 18px;
+  height: 18px;
 }
-
 
 .login-dialog {
   width: min(420px, calc(100% - 32px));
@@ -197,7 +184,7 @@
   min-height: 44px;
   border: 0;
   border-radius: 10px;
-  color: var(--on-primary); 
+  color: var(--on-primary);
   background: var(--primary);
   font: inherit;
   font-weight: 750;
@@ -214,34 +201,34 @@
   min-width: max-content;
   align-items: center;
   justify-content: flex-end;
-  gap: clamp(26px, 4.1vw, 80px);
+  gap: clamp(20px, 3.2vw, 56px);
   order: 2;
   margin-left: auto;
-  transition: gap 0.3s ease;
 }
 
 .main-nav__link {
-  padding: 9px 3px;
+  padding: 8px 3px;
   text-align: center;
   border: 0;
   color: var(--muted);
   background: transparent;
   font-family: inherit;
-  font-size: 1.06rem;
+  font-size: 1rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   position: relative;
-  display: inline-block; 
-  transition: background 200ms ease, color 200ms ease, font-size 200ms ease;
+  display: inline-block;
+  transition: color 180ms ease;
 }
 
-.main-nav__link:hover {
+.main-nav__link:hover,
+.main-nav__link--active {
   color: var(--foreground);
 }
 
 .main-nav__link::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
@@ -251,8 +238,31 @@
   transition: width 0.25s ease;
 }
 
-.main-nav__link:hover::after {
+.main-nav__link:hover::after,
+.main-nav__link--active::after,
+.main-nav__link[aria-expanded="true"]::after {
   width: 100%;
+}
+
+main-nav__link--active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.main-nav__link--active::after {
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--primary);
+}
+
+.dropdown__link--active {
+  color: var(--primary);
+  background: var(--primary-tint);
+  font-weight: 700;
+}
+
+.dropdown__link--active .dropdown__icon {
+  color: var(--primary);
 }
 
 .main-nav__item {
@@ -266,16 +276,11 @@
   gap: 4px;
 }
 
-/* Keep the underline visible while the menu is open */
-.main-nav__link[aria-expanded="true"]::after {
-  width: 100%;
-}
-
 .dropdown {
   position: absolute;
   top: 100%;
   left: -3px;
-  z-index: 20;
+  z-index: 25;
   min-width: 220px;
   padding-top: 8px;
 }
@@ -298,16 +303,16 @@
   border-radius: 9px;
   color: var(--muted);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: background 200ms ease, color 200ms ease, font-size 200ms ease;
+  transition: background 180ms ease, color 180ms ease;
 }
 
 .dropdown__link:hover,
 .dropdown__link:focus-visible {
-  color: var(--green-dark);
-  background: rgba(24, 54, 43, 0.07);
+  color: var(--primary);
+  background: var(--primary-tint);
   outline: none;
 }
 
@@ -329,121 +334,100 @@
   background: rgba(24, 54, 43, 0.14);
 }
 
+/*  COMPACT DESKTOP / SMALL LAPTOP (761px – 960px)  */
+/****************************************************/
+@media (max-width: 960px) and (min-width: 761px) {
+  .brand {
+    gap: 12px;
+  }
 
-/*  LAPTOPS AND SMALL SCREENS  */
-/*******************************/
-@media (max-width: 920px) {
+  .brand__mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-divider {
+    height: 36px;
+  }
+
+  .brand-title-main {
+    font-size: 1.12rem;
+  }
+
+  .brand-title-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.24em;
+  }
+
+  .main-nav {
+    gap: 18px;
+  }
+
+  .main-nav__link {
+    font-size: 0.94rem;
+  }
+}
+
+/*  TABLETS & MOBILE (<= 760px): SLIM SINGLE-ROW HEADER  */
+/*********************************************************/
+@media (max-width: 760px) {
   .site-header__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    padding: 12px var(--page-pad);
     column-gap: 12px;
   }
 
   .main-nav {
-    width: 100%;
-    flex-basis: 100%;
-    grid-column: 1 / -1;
-    align-self: start;
-    justify-content: flex-start;
-    margin-left: 0px;
+    display: none;
   }
 
-  .login-button {
-    order: 1;
-  }
-}
-
-/*  BIG MOBILE DEVICES  */
-/************************/
-@media (max-width: 580px) {
   .brand {
     gap: 10px;
   }
 
   .brand__mark {
-    width: 56px;
-    height: 56px;
+    width: 40px;
+    height: 40px;
   }
 
   .brand-divider {
-    height: 46px;
+    height: 34px;
   }
+
   .brand-title-main {
-    font-size: 1.2rem;
+    font-size: 1.08rem;
   }
 
   .brand-title-sub {
-    font-size: 1.05rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.24em;
   }
 
   .login-button {
-    min-height: 36px;
-    padding: 0 11px;
-    gap: 6px;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 50%;
   }
 
-  .main-nav__link {
-    padding: 8px 3px;
-    font-size: 1rem;
-  }
-
-  .dropdown {
-    width: 210px;
-  }
-
-  .dropdown__link {
-    font-size: 0.88rem;
+  .login-button__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
-/* SMALL MOBILE DEVICES */
-/************************/
-@media (max-width: 450px) {
-  .brand {
-    gap: 8px;
-  }
-
-  .brand__mark {
-    width: 50px;
-    height: 50px;
-  }
-
-  .brand-divider {
-    height: 44px;
-  }
-
+@media (max-width: 380px) {
   .brand-title-main {
-    font-size: 1.1rem;
-  }
-
-  .brand-title-sub {
-    font-size: 1.0rem;
-  }
-
-  .login-button {
-    min-height: 32px;
-    padding: 0 8px;
-    border-radius: 7px;
-    font-size: 0.78rem;
-  }
-
-  .login-button svg {
-    width: 16px;
-  }
-
-  .main-nav__link {
-    padding: 8px 3px;
     font-size: 0.95rem;
   }
 
-  .dropdown {
-    left: -5px;
-    min-width: 190px;
-  }
-
-  .dropdown__link {
-    font-size: 0.80rem;
-    padding: 8px 10px;
+  .brand-title-sub {
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
   }
 }
+

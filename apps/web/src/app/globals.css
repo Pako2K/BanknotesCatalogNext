@@ -23,8 +23,8 @@
     Responsive Layouts. Breakpoints summary 
     ----------------------------------------
     0.  1241px and above:   3-column layout     large desktops              Single row header
-    1.  1240px - 921px:     3-column layout     desktop and large tablets   Single row header
-    2.  920px - 581px:      2-column layout     tablets                     Double row header; menu moves to second row
+    1.  1240px - 761px:     3-column layout     desktop and large tablets   Single row header
+    2.  760px - 581px:      2-column layout     tablets                     Double row header; menu moves to second row
     3.  580px - 451px:      1-column layout     mobile devices              Double row header; menu moves to second row
     4.  450px and below:    1-column layout     small mobile devices        Double row header; menu moves to second row
 */
@@ -107,7 +107,7 @@ a {
 
 /*  TABLETS  */
 /*************/
-@media (max-width: 920px) {
+@media (max-width: 760px) {
 }
 
 /*  BIG MOBILE DEVICES (2x2 Bento Grid)  */

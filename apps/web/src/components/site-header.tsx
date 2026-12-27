@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { Icon, type IconName } from "@/components/icons";
@@ -20,7 +21,8 @@ const browseItems: BrowseItem[] = [
   { label: "Advanced search", href: "/search", icon: "filter" },
 ];
 
-function BrowseMenu() {
+function BrowseMenu({ isActive }: { isActive: boolean }) {
+  const pathname = usePathname();
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -61,7 +63,9 @@ function BrowseMenu() {
       onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(false)}
     >
       <button
-        className="main-nav__link main-nav__link--dropdown"
+        className={`main-nav__link main-nav__link--dropdown ${
+          isActive ? "main-nav__link--active" : ""
+        }`}
         type="button"
         aria-haspopup="true"
         aria-expanded={open}
@@ -80,7 +84,13 @@ function BrowseMenu() {
                 <li className="dropdown__divider" role="separator" key={index} />
               ) : (
                 <li key={item.href}>
-                  <Link className="dropdown__link" href={item.href} onClick={close}>
+                  <Link
+                    className={`dropdown__link ${
+                      pathname.startsWith(item.href) ? "dropdown__link--active" : ""
+                    }`}
+                    href={item.href}
+                    onClick={close}
+                  >
                     <span className="dropdown__icon">
                       <Icon name={item.icon} size={18} />
                     </span>
@@ -97,7 +107,16 @@ function BrowseMenu() {
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const loginDialogRef = useRef<HTMLDialogElement>(null);
+
+  const isCountriesActive = pathname.startsWith("/browse/countries");
+  const isBrowseActive =
+    pathname.startsWith("/browse/currencies") ||
+    pathname.startsWith("/browse/denominations") ||
+    pathname.startsWith("/browse/issue-years") ||
+    pathname.startsWith("/search");
+  const isCollectionActive = pathname.startsWith("/collection");
 
   const openLoginDialog = () => {
     const dialog = loginDialogRef.current;
@@ -152,14 +171,22 @@ export function SiteHeader() {
         </button>
 
         <nav className="main-nav" aria-label="Primary navigation">
-          <Link className="main-nav__link" href="/browse/countries">
+          <Link
+            className={`main-nav__link ${
+              isCountriesActive ? "main-nav__link--active" : ""
+            }`}
+            aria-current={isCountriesActive ? "page" : undefined}
+            href="/browse/countries"
+          >
             Countries
           </Link>
 
-          <BrowseMenu />
+          <BrowseMenu isActive={isBrowseActive} />
 
           <button
-            className="main-nav__link"
+            className={`main-nav__link ${
+              isCollectionActive ? "main-nav__link--active" : ""
+            }`}
             type="button"
             onClick={openLoginDialog}
           >

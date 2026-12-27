@@ -11,6 +11,7 @@
   font-size: clamp(1.3rem, 3.2vw, 1.95rem);
   color: var(--foreground);
   letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
 .menu-browse-grid {
@@ -223,7 +224,7 @@
 
 /*  TABLETS  */
 /*************/
-@media (max-width: 920px) {
+@media (max-width: 760px) {
   .menu-browse-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -266,6 +267,7 @@
 
   .menu-card {
     padding: 14px;
+    min-width: 260px;
   }
 
   .menu-card strong {

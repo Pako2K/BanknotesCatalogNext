@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Inter, Source_Serif_4 } from "next/font/google";
 
+import { BottomNav } from "@/components/bottom-nav";
 import { SiteHeader } from "@/components/site-header";
 
 import "./globals.css";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <SiteHeader />
         {children}
+        <BottomNav />
       </body>
     </html>
   );

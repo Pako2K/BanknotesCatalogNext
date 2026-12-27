@@ -118,7 +118,7 @@
 
 /*  LAPTOPS AND SMALL SCREENS  */
 /*******************************/
-@media (max-width: 920px) {
+@media (max-width: 760px) {
   .hero {
     min-height: 380px;
     padding: 40px var(--page-pad) 32px;
@@ -165,6 +165,7 @@
   .hero-search {
     margin-top: 18px;
     max-width: 75%;
+    min-width: 280px;
   }
 
   .hero-search__input {
