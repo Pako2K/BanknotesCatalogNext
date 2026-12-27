@@ -5,11 +5,13 @@ import {
   buildCountriesHref,
   filterCountries,
   isInContinent,
+  matchesQuery,
   toggleContinent,
   type CountryFilters,
 } from "@/lib/countries/filters";
 
 import { ContinentFilter } from "@/components/continent-filter/continent-filter";
+import { SearchBox } from "@/components/search-box/search-box";
 import { CountryList } from "./country-list";
 import { CountryStats } from "./country-stats";
 
@@ -21,6 +23,8 @@ type CountriesViewProps = {
 
 export function CountriesView({ continents, entities, filters }: CountriesViewProps) {
   const countries = filterCountries(entities, filters);
+  // The counts follow the search, so they show where the matches are.
+  const found = entities.filter((entity) => matchesQuery(entity, filters.query));
 
   return (
     <>
@@ -31,9 +35,11 @@ export function CountriesView({ continents, entities, filters }: CountriesViewPr
           selectedId={filters.continent?.id}
           hrefFor={(continent) => buildCountriesHref(toggleContinent(filters, continent))}
           countFor={(continent) =>
-            entities.filter((entity) => isInContinent(entity, continent.id)).length
+            found.filter((entity) => isInContinent(entity, continent.id)).length
           }
-        />
+        >
+          <SearchBox query={filters.query ?? ""} placeholder="Search countries or codes…" />
+        </ContinentFilter>
       </div>
 
       <div className="countries-layout">

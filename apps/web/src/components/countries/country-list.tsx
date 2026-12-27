@@ -21,7 +21,7 @@ function FlagPlaceholder() {
 
 export function CountryList({ countries, continents }: CountryListProps) {
   if (countries.length === 0) {
-    return <p className="countries-message">No countries in this selection yet.</p>;
+    return <p className="countries-message">No countries match this selection.</p>;
   }
 
   const byId = new Map(continents.map((c) => [c.id, c]));

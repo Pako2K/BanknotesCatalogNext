@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import type { Continent } from "@/lib/banknotes-api/types";
 
@@ -9,8 +10,10 @@ type ContinentFilterProps = {
   selectedId?: number;
   /** Where a continent leads; each page decides how selecting it works. */
   hrefFor: (continent: Continent) => string;
-  /** Optional figure shown large on each tile. */
+  /** Optional figure shown after each name. */
   countFor?: (continent: Continent) => number;
+  /** Extra control at the end of the bar, such as a search box. */
+  children?: ReactNode;
 };
 
 /** Continent navigation shared by the catalog pages. */
@@ -19,26 +22,30 @@ export function ContinentFilter({
   selectedId,
   hrefFor,
   countFor,
+  children,
 }: ContinentFilterProps) {
   return (
-    <nav className="continent-filter" aria-label="Filter by continent">
-      <ul>
-        {continents.map((continent) => (
-          <li key={continent.id} data-continent={continent.code}>
-            <Link
-              className="continent-filter__tile"
-              href={hrefFor(continent)}
-              aria-current={continent.id === selectedId ? "true" : undefined}
-              scroll={false}
-            >
-              <span className="continent-filter__name">{continent.display_name}</span>
-              {countFor && (
-                <span className="continent-filter__count">{countFor(continent)}</span>
-              )}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div className="continent-filter">
+      <nav aria-label="Filter by continent">
+        <ul>
+          {continents.map((continent) => (
+            <li key={continent.id} data-continent={continent.code}>
+              <Link
+                className="continent-filter__pill"
+                href={hrefFor(continent)}
+                aria-current={continent.id === selectedId ? "true" : undefined}
+                scroll={false}
+              >
+                {continent.display_name}
+                {countFor && (
+                  <span className="continent-filter__count">[{countFor(continent)}]</span>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {children}
+    </div>
   );
 }

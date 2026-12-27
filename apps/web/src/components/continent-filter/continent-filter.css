@@ -1,4 +1,4 @@
-/* One colour per continent, used by the lists (the navigation bar is one colour).
+/* One colour per continent, used by the lists (the filter itself uses one colour).
    Any element with data-continent can use --continent and --continent-tint. */
 [data-continent] {
   --continent: var(--primary);
@@ -11,99 +11,147 @@
 [data-continent="europe"] { --continent: #5d478f; --continent-tint: #ede8f7; }
 [data-continent="oceania"] { --continent: #0b7378; --continent-tint: #ddf1f1; }
 
-/* A single dark green navigation bar */
-.continent-filter ul {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  margin: 0;
-  padding: 0 6px;
-  background: var(--primary);
-  list-style: none;
-}
-
-.continent-filter__tile {
+/* Cotton-paper band with a banknote micro-border on top */
+.continent-filter {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 100%;
-  min-height: 52px;
-  padding: 6px;
-  color: var(--on-primary-muted);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-align: center;
-  transition: color 160ms ease, background 160ms ease;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0 calc(-1 * var(--page-pad));
+  padding: 26px var(--page-pad) 14px;
 }
 
-/* Marker under the hovered and the selected entry */
-.continent-filter__tile::after {
+/* Guilloché: interwoven fine waves between two hairlines */
+.continent-filter::before {
   content: "";
   position: absolute;
-  right: 50%;
-  bottom: 6px;
-  left: 50%;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--highlight);
-  transition: left 200ms ease, right 200ms ease;
+  inset: 0 0 auto;
+  height: 12px;
+  opacity: 0.4;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cg fill='none' stroke-width='.6'%3E%3Cpath d='M0 6q10 -9 20 0t20 0t20 0t20 0' stroke='%2318362b' stroke-opacity='0.8'/%3E%3Cpath d='M0 6q10 9 20 0t20 0t20 0t20 0' stroke='%2318362b' stroke-opacity='0.8'/%3E%3Cpath d='M-10 6q10 -9 20 0t20 0t20 0t20 0' stroke='%237a6332' stroke-opacity='0.8'/%3E%3Cpath d='M-10 6q10 9 20 0t20 0t20 0t20 0' stroke='%237a6332' stroke-opacity='0.8'/%3E%3Cpath d='M-5 6q10 -5 20 0t20 0t20 0t20 0' stroke='%2318362b' stroke-opacity='0.35'/%3E%3Cpath d='M-15 6q10 -5 20 0t20 0t20 0t20 0' stroke='%237a6332' stroke-opacity='0.35'/%3E%3C/g%3E%3Cpath d='M0 .5H40M0 11.5H40' stroke='%237a6332' stroke-width='.6'/%3E%3C/svg%3E") repeat-x center / 40px 12px;
 }
 
-.continent-filter__tile:hover {
-  color: var(--on-primary);
+/* Engraved rule: a shaded groove with a light lower edge */
+.continent-filter::after {
+  content: "";
+  position: absolute;
+  right: var(--page-pad);
+  bottom: 0;
+  left: var(--page-pad);
+  border-top: 1px solid rgba(24, 54, 43, 0.28);
+  border-bottom: 1px solid #fff;
 }
 
-.continent-filter__tile:hover::after,
-.continent-filter__tile[aria-current]::after {
-  right: 30%;
-  left: 30%;
+.continent-filter nav {
+  flex: 1;
+  min-width: 0;
 }
 
-.continent-filter__tile:focus-visible {
-  outline: 2px solid var(--highlight);
-  outline-offset: -4px;
+/* Equal columns, so every button has the same size */
+.continent-filter ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 150px));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.continent-filter__tile[aria-current] {
-  color: var(--highlight);
-  background: var(--primary-raised);
-  font-weight: 750;
+.continent-filter__pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 48px;
+  min-width: 100px;
+  padding: 6px 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(23, 37, 45, 0.1);
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
 }
 
 .continent-filter__count {
-  color: var(--on-primary-muted);
-  font-size: 0.75rem;
+  color: var(--muted);
+  font-size: 0.72rem;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 760px) {
-  .continent-filter ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 4px;
-  }
-
-  .continent-filter__tile {
-    min-height: 42px;
-    border-radius: 0.5rem;
-    font-size: 0.82rem;
-    gap: 5px;
-  }
-
-  .continent-filter__tile::after {
-    bottom: 3px;
-  }
+/* Unselected: raised just off the paper */
+.continent-filter__pill:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 10px rgba(23, 37, 45, 0.12);
 }
 
-/* No room for the figures on small phones */
-@media (max-width: 450px) {
-  .continent-filter__count {
-    display: none;
-  }
+/* Selected: pressed into the paper, in forest seal green */
+.continent-filter__pill[aria-current] {
+  border-color: #0f2a1f;
+  color: #f3ecd8;
+  background: linear-gradient(180deg, #173d2d, #1f4d39);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 1px 0 #fff;
+}
+
+.continent-filter__pill[aria-current] .continent-filter__count {
+  color: var(--highlight);
+}
+
+.continent-filter__pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .continent-filter__tile::after {
+  .continent-filter__pill {
     transition: none;
+  }
+}
+
+/* The search box moves under the buttons when both no longer fit on one row */
+@media (max-width: 1100px) {
+  .continent-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .continent-filter nav {
+    flex: none;
+  }
+
+  .continent-filter ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Tablets and phones: two rows of three */
+@media (max-width: 760px) {
+  .continent-filter {
+    gap: 10px;
+    padding-top: 22px;
+    padding-bottom: 10px;
+  }
+
+  .continent-filter ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .continent-filter__pill {
+    min-height: 44px;
+    font-size: 0.78rem;
   }
 }
