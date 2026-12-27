@@ -9,6 +9,7 @@ export type IconName =
   | "lock"
   | "login"
   | "filter"
+  | "search"
   | "year";
 
 type IconProps = {
@@ -68,24 +69,24 @@ export function Icon({ name, size = 24 }: IconProps) {
       return (
         <svg {...commonProps}>
           <rect x="3" y="4" width="19" height="16" rx="2" />
-          <path d="M19 12l-3.5-2L12 12V4a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v8z"/>
+          <path d="M19 12l-3.5-2L12 12V4a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v8z" />
         </svg>
       );
     case "currency":
       return (
         <svg {...commonProps}>
-          <circle cx="8" cy="8" r="6"/>
-            <path d="M18.09 10.37A6 6 0 1 1 10.34 18"/>
-            <path d="M7 6h1v4"/>
-            <path d="m16.71 13.88.7.71-2.82 2.82"/>
-          </svg>
+          <circle cx="8" cy="8" r="6" />
+          <path d="M18.09 10.37A6 6 0 1 1 10.34 18" />
+          <path d="M7 6h1v4" />
+          <path d="m16.71 13.88.7.71-2.82 2.82" />
+        </svg>
       );
     case "denomination":
       return (
         <svg {...commonProps}>
-          <rect width="20" height="12" x="2" y="6" rx="2"/>
-            <circle cx="12" cy="12" r="2"/>
-            <path d="M6 12h.01M18 12h.01"/>
+          <rect width="20" height="12" x="2" y="6" rx="2" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M6 12h.01M18 12h.01" />
         </svg>
       );
     case "globe":
@@ -107,6 +108,13 @@ export function Icon({ name, size = 24 }: IconProps) {
         <svg {...commonProps}>
           <circle cx="12" cy="7.5" r="4.25" />
           <path d="M2.75 20.25v-1.25C2.75 16.05 6.89 13.75 12 13.75s9.25 2.3 9.25 5.25v1.25" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...commonProps}>
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
         </svg>
       );
     case "year":
