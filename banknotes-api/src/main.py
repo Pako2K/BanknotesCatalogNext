@@ -5,7 +5,7 @@ from src.database import close_db_pool, init_db_pool, pool
 from src.exceptions import register_exception_handlers
 from src.security import verify_internal_api_key
 
-from src.routers import geography, lookup
+from src.routers import currency, geography, lookup
 
 
 @asynccontextmanager
@@ -42,5 +42,6 @@ v1_router = APIRouter(
 
 v1_router.include_router(lookup.router)
 v1_router.include_router(geography.router)
+v1_router.include_router(currency.router)
 
 app.include_router(v1_router)
