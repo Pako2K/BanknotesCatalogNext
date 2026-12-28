@@ -17,9 +17,9 @@
   
   background:
     linear-gradient(90deg,
-      rgba(240, 238, 232, 0.95) 30%,
-      rgba(235, 233, 227, 0.75) 50%,
-      rgba(235, 233, 227, 0.35) 75%),
+      rgba(250, 250, 248, 0.95) 30%,
+      rgba(250, 250, 248, 0.75) 50%,
+      rgba(250, 250, 248, 0.35) 75%),
     url("/hero-background.webp") center 34% / cover no-repeat;
 }
 
@@ -42,26 +42,9 @@
   margin-top: 28px;
 }
 
-.countries-results {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 12px;
-}
-
-.countries-results h2,
 .country-stats h2 {
   margin: 0;
   font-size: 1.25rem;
-}
-
-.countries-results a {
-  color: var(--primary);
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .country-list {
@@ -79,7 +62,7 @@
   gap: 16px;
   padding: 12px 16px 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 0.6rem;
   background: var(--surface);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
   transition: border 160ms ease, transform 160ms ease, box-shadow 160ms ease;
@@ -87,7 +70,7 @@
 
 .country-row:hover,
 .country-row:focus-visible {
-  border-color: var(--continent);
+  border-color: var(--primary);
   transform: translateY(-2px);
   box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.12);
 }
@@ -98,10 +81,10 @@
   flex-shrink: 0;
   width: 72px;
   height: 48px;
-  border: 1px dashed var(--continent);
+  border: 1px dashed var(--primary);
   border-radius: 6px;
-  color: var(--continent);
-  background: var(--continent-tint);
+  color: var(--primary);
+  background: var(--primary-tint);
 }
 
 .country-row__text {
@@ -127,20 +110,22 @@
 }
 
 .country-row__code {
-  margin-right: 4px;
   color: var(--muted);
-  letter-spacing: 0.08em;
 }
 
 .country-row__continent {
-  padding: 2px 8px;
-  border-radius: 999px;
-  color: var(--continent);
-  background: var(--continent-tint);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Only when a country code comes before it */
+.country-row__code + .country-row__continent::before {
+  content: "·";
+  margin-right: 6px;
 }
 
 .country-row__arrow {
-  color: var(--continent);
+  color: var(--primary);
   font-size: 1.2rem;
 }
 
@@ -179,8 +164,8 @@
     padding: 14px;
     background:
       linear-gradient(90deg,
-        rgba(240, 238, 232, 0.95) 45%,
-        rgba(235, 233, 227, 0.35)),
+        rgba(250, 250, 248, 0.95) 45%,
+        rgba(250, 250, 248, 0.35)),
       url("/hero-background.webp") center 34% / cover no-repeat;
   }
 

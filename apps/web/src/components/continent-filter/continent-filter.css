@@ -1,16 +1,3 @@
-/* One colour per continent, used by the lists (the filter itself uses one colour).
-   Any element with data-continent can use --continent and --continent-tint. */
-[data-continent] {
-  --continent: var(--primary);
-  --continent-tint: var(--primary-tint);
-}
-[data-continent="africa"] { --continent: #a84e14; --continent-tint: #fbebdc; }
-[data-continent="north_america"] { --continent: #1f6391; --continent-tint: #e2eff8; }
-[data-continent="south_america"] { --continent: #24764a; --continent-tint: #e1f2e7; }
-[data-continent="asia"] { --continent: #a8324a; --continent-tint: #fae5e8; }
-[data-continent="europe"] { --continent: #5d478f; --continent-tint: #ede8f7; }
-[data-continent="oceania"] { --continent: #0b7378; --continent-tint: #ddf1f1; }
-
 /* Cotton-paper band with a banknote micro-border on top */
 .continent-filter {
   position: relative;
@@ -67,47 +54,56 @@
   min-height: 48px;
   min-width: 100px;
   padding: 6px 4px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
+  border: 1px solid #d6d3c7;
+  border-radius: 0.6rem;
+  color: #17252d;
+  background: #f3f2ec;
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
-  box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(23, 37, 45, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 3px rgba(60, 54, 36, 0.14);
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease,
     box-shadow 160ms ease, transform 160ms ease;
 }
 
 .continent-filter__count {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 500;
+  min-width: 34px;
+  margin-top: 3px;
+  padding: 0 4px;
+  border: 1px solid #d0cdc1;
+  border-radius: 4px;
+  color: #18362b;
+  background: #e2e0d8;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 16px;
   font-variant-numeric: tabular-nums;
 }
 
 /* Unselected: raised just off the paper */
 .continent-filter__pill:hover {
-  border-color: var(--border-strong);
+  border-color: #bcb8a8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 10px rgba(60, 54, 36, 0.16);
   transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 #fff, 0 4px 10px rgba(23, 37, 45, 0.12);
 }
 
 /* Selected: pressed into the paper, in forest seal green */
 .continent-filter__pill[aria-current] {
-  border-color: #0f2a1f;
-  color: #f3ecd8;
-  background: linear-gradient(180deg, #173d2d, #1f4d39);
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+  border-color: #93a79c;
+  background: #253f31;
+  color: var(--primary-tint);
   transform: translateY(1px);
   box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.25),
+    inset 0 2px 5px rgba(24, 54, 43, 0.28),
     0 1px 0 #fff;
 }
 
 .continent-filter__pill[aria-current] .continent-filter__count {
-  color: var(--highlight);
+  border-color: #2c4a3e;
+  color: var(--on-primary);
+  background: #668a7a;
+  text-shadow: none;
 }
 
 .continent-filter__pill:focus-visible {
@@ -153,5 +149,10 @@
   .continent-filter__pill {
     min-height: 44px;
     font-size: 0.78rem;
+  }
+
+  .continent-filter__count {
+    font-size: 0.54rem;
+    line-height: 14px;
   }
 }

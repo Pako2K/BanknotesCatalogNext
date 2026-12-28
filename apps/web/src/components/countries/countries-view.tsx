@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import type { Continent, GeographicEntity } from "@/lib/banknotes-api/types";
 import {
   buildCountriesHref,
@@ -44,18 +42,11 @@ export function CountriesView({ continents, entities, filters }: CountriesViewPr
 
       <div className="countries-layout">
         <section aria-labelledby="country-list-title">
-          <div className="countries-results">
-            <h2 id="country-list-title">
-              {countries.length} {countries.length === 1 ? "entry" : "entries"}
-              {filters.continent && ` in ${filters.continent.display_name}`}
-            </h2>
-            {filters.continent && (
-              <Link href={buildCountriesHref({ ...filters, continent: null })} scroll={false}>
-                Show all
-              </Link>
-            )}
-          </div>
-          <CountryList countries={countries} continents={continents} />
+          <CountryList
+            countries={countries}
+            continents={continents}
+            showContinent={!filters.continent}
+          />
         </section>
         <CountryStats />
       </div>

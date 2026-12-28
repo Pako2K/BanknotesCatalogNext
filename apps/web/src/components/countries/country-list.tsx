@@ -5,6 +5,8 @@ import type { Continent, GeographicEntity } from "@/lib/banknotes-api/types";
 type CountryListProps = {
   countries: GeographicEntity[];
   continents: Continent[];
+  /** Off while a continent filter already says where the countries are. */
+  showContinent: boolean;
 };
 
 /** Stands in for the flag until the catalog provides flag images. */
@@ -19,22 +21,23 @@ function FlagPlaceholder() {
   );
 }
 
-export function CountryList({ countries, continents }: CountryListProps) {
+export function CountryList({ countries, continents, showContinent }: CountryListProps) {
   if (countries.length === 0) {
     return <p className="countries-message">No countries match this selection.</p>;
   }
 
-  const byId = new Map(continents.map((c) => [c.id, c]));
+  const names = new Map(continents.map((c) => [c.id, c.display_name]));
 
   return (
     <ul className="country-list">
       {countries.map((country) => {
-        const own = [country.primary_continent_id, country.secondary_continent_id]
-          .flatMap((id) => (id === null ? [] : (byId.get(id) ?? [])));
+        const continentNames = [country.primary_continent_id, country.secondary_continent_id]
+          .flatMap((id) => (id === null ? [] : (names.get(id) ?? [])))
+          .join(", ");
 
         return (
           // Admin actions (edit) go inside the <li>, next to the link.
-          <li key={country.id} data-continent={own[0]?.code}>
+          <li key={country.id}>
             <Link className="country-row" href={`/browse/countries/${country.id}`}>
               <FlagPlaceholder />
               <span className="country-row__text">
@@ -43,15 +46,9 @@ export function CountryList({ countries, continents }: CountryListProps) {
                   {country.iso_3166_1_3 && (
                     <span className="country-row__code">{country.iso_3166_1_3}</span>
                   )}
-                  {own.map((continent) => (
-                    <span
-                      className="country-row__continent"
-                      data-continent={continent.code}
-                      key={continent.id}
-                    >
-                      {continent.display_name}
-                    </span>
-                  ))}
+                  {showContinent && continentNames && (
+                    <span className="country-row__continent">{continentNames}</span>
+                  )}
                 </span>
               </span>
               {/* Later fields (type, dates) go here, before the arrow. */}

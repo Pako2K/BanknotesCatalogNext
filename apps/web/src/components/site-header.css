@@ -48,7 +48,7 @@
 
 @keyframes header-solid {
   to {
-    background-color: var(--background);
+    background-color: var(--f5f3ed);
   }
 }
 

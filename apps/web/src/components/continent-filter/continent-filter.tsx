@@ -38,7 +38,7 @@ export function ContinentFilter({
               >
                 {continent.display_name}
                 {countFor && (
-                  <span className="continent-filter__count">[{countFor(continent)}]</span>
+                  <span className="continent-filter__count">{countFor(continent)}</span>
                 )}
               </Link>
             </li>
