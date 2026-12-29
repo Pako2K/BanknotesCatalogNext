@@ -3,13 +3,13 @@ import { Suspense } from "react";
 
 import Hero from "@/components/hero";
 import Menu from "@/components/menu";
-import { getCachedCurrencies, getCachedGeographicEntities } from "@/lib/banknotes-api/cached";
-import { getCatalogCounts } from "@/lib/catalog-counts";
+import { getCachedCatalogStats } from "@/lib/banknotes-api/cached";
+import { getCatalogBadges } from "@/lib/catalog-badges";
 
 async function CatalogMenu() {
   await connection();
-  const counts = await getCatalogCounts(getCachedGeographicEntities, getCachedCurrencies);
-  return <Menu counts={counts} />;
+  const badges = await getCatalogBadges(getCachedCatalogStats);
+  return <Menu badges={badges} />;
 }
 
 export default function Home() {

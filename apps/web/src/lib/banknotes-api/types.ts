@@ -16,19 +16,13 @@ export type GeographicEntity = {
   description: string;
 };
 
-export type CurrencyNamePeriod = {
-  id: number;
-  currency_id: number;
-  short_name: string;
-  official_name: string;
-  valid_from_year: number;
-  valid_to_year: number | null;
-};
-
-export type Currency = {
-  id: number;
-  iso_4217_3: string | null;
-  description: string;
-  current_name: CurrencyNamePeriod;
-  name_periods: CurrencyNamePeriod[];
+export type CatalogStats = {
+  total_geographic_entities: number;
+  total_currencies: number;
+  total_series: number;
+  total_denominations: number;
+  total_types: number;
+  total_variants: number;
+  total_issue_years: number;
+  oldest_issue_year: number | null;
 };

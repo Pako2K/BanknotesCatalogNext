@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { Icon } from "@/components/icons";
 
-import type { CatalogCounts } from "@/lib/catalog-counts";
+import type { CatalogBadges } from "@/lib/catalog-badges";
 
 import "./menu.css";
 
@@ -24,14 +24,12 @@ const browseCards = [
   {
     title: "Denominations",
     description: "Find notes by their face value.",
-    badge: "350+ Values",
     href: "/browse/denominations",
     icon: "denomination" as const,
   },
   {
     title: "Issue years",
     description: "See what was issued in any year.",
-    badge: "1785–Present",
     href: "/browse/issue-years",
     icon: "year" as const,
   },
@@ -41,7 +39,6 @@ const toolsCards = [
   {
     title: "Advanced search",
     description: "Combine multiple filters to find notes.",
-    badge: "Detailed filters",
     href: "/search",
     icon: "filter" as const,
   },
@@ -54,13 +51,7 @@ const toolsCards = [
   },
 ];
 
-export default function Menu({ counts = {} }: { counts?: CatalogCounts }) {
-  const liveBadges: Record<string, string | undefined> = {
-    "/browse/countries":
-      counts.countries === undefined ? undefined : `${counts.countries} Entities`,
-    "/browse/currencies":
-      counts.currencies === undefined ? undefined : `${counts.currencies} Currencies`,
-  };
+export default function Menu({ badges = {} }: { badges?: CatalogBadges }) {
   return (
     <section className="catalog-menu" aria-labelledby="catalog-menu-title">
       <div>
@@ -69,7 +60,7 @@ export default function Menu({ counts = {} }: { counts?: CatalogCounts }) {
 
       <div className="menu-browse-grid">
         {browseCards.map((item) => {
-          const badge = item.badge ?? liveBadges[item.href];
+          const badge = badges[item.href];
 
           return (
             <Link className="menu-card" href={item.href} key={item.href}>
@@ -99,8 +90,8 @@ export default function Menu({ counts = {} }: { counts?: CatalogCounts }) {
               <span className="menu-card__text-content">
                 <strong>{item.title}</strong>
                 <span>{item.description}</span>
-                {"badge" in item && item.badge && (
-                  <span className="menu-card__badge">{item.badge}</span>
+                {badges[item.href] && (
+                  <span className="menu-card__badge">{badges[item.href]}</span>
                 )}
               </span>
               {item.requiresLogin ? (

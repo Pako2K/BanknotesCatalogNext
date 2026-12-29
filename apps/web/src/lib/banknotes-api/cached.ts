@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 
-import { getCurrencies, getGeographicEntities } from "./client";
+import { getCatalogStats, getGeographicEntities } from "./client";
 
 /** Short on purpose: the API already caches catalog data for an hour. */
 const CATALOG_CACHE = { stale: 300, revalidate: 300, expire: 600 };
@@ -11,8 +11,8 @@ export async function getCachedGeographicEntities() {
   return getGeographicEntities();
 }
 
-export async function getCachedCurrencies() {
+export async function getCachedCatalogStats() {
   "use cache";
   cacheLife(CATALOG_CACHE);
-  return getCurrencies();
+  return getCatalogStats();
 }
