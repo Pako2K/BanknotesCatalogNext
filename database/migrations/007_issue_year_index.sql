@@ -1,0 +1,1 @@
+CREATE INDEX idx_banknote_variant_issue_year ON app.banknote_variant (issue_year);
