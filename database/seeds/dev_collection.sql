@@ -181,7 +181,7 @@ VALUES
 -- Record migration
 -- =================================================================================================
 INSERT INTO migration_meta.schema_migrations (version, description)
-VALUES ('009', 'Seed user accounts, roles, and collection items');
+VALUES ('003-seed', 'Seed user accounts, roles, and collection items');
 COMMIT;
 
 --### Summary of Seeded Collection Data

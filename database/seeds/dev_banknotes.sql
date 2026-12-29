@@ -660,7 +660,7 @@ END $$;
 -- Record migration
 -- =================================================================================================
 INSERT INTO migration_meta.schema_migrations (version, description)
-VALUES ('008', 'Seed currency and banknote catalog test data');
+VALUES ('002-seed', 'Seed currency and banknote catalog test data');
 COMMIT;
 
 --### Key Characteristics of the Generated Dataset

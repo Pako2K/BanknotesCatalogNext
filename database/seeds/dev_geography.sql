@@ -491,7 +491,7 @@ VALUES
 -- Record migration
 -- =================================================================================================
 INSERT INTO migration_meta.schema_migrations (version, description)
-VALUES ('007', 'Seed geography entities, name periods, relations, and groups');
+VALUES ('001-seed', 'Seed geography entities, name periods, relations, and groups');
 COMMIT;
 
 --### Summary of Seeded Records
