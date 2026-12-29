@@ -15,3 +15,20 @@ export type GeographicEntity = {
   secondary_continent_id: number | null;
   description: string;
 };
+
+export type CurrencyNamePeriod = {
+  id: number;
+  currency_id: number;
+  short_name: string;
+  official_name: string;
+  valid_from_year: number;
+  valid_to_year: number | null;
+};
+
+export type Currency = {
+  id: number;
+  iso_4217_3: string | null;
+  description: string;
+  current_name: CurrencyNamePeriod;
+  name_periods: CurrencyNamePeriod[];
+};

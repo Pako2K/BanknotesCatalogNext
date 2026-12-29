@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { Suspense } from "react";
+
 import { Inter, Source_Serif_4 } from "next/font/google";
 
 import { BottomNav } from "@/components/bottom-nav";
@@ -26,9 +28,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${serif.variable}`}>
       <body>
-        <SiteHeader />
+        {/* The placeholder keeps the header's space, so the page doesn't jump. */}
+        <Suspense fallback={<div style={{ height: "var(--header-height)" }} />}>
+          <SiteHeader />
+        </Suspense>
         {children}
-        <BottomNav />
+        <Suspense fallback={null}>
+          <BottomNav />
+        </Suspense>
       </body>
     </html>
   );

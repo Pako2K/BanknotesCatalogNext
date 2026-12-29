@@ -3,7 +3,9 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { CountriesView } from "@/components/countries/countries-view";
-import { getContinents, getGeographicEntities } from "@/lib/banknotes-api/client";
+import { RetryButton } from "@/components/retry-button";
+import { getCachedGeographicEntities } from "@/lib/banknotes-api/cached";
+import { getContinents } from "@/lib/banknotes-api/client";
 import { parseFilters, type SearchParams } from "@/lib/countries/filters";
 
 import "./countries.css";
@@ -18,7 +20,7 @@ async function CountriesContent({
   await connection();
   const params = await searchParams;
 
-  const data = await Promise.all([getContinents(), getGeographicEntities()]).catch(
+  const data = await Promise.all([getContinents(), getCachedGeographicEntities()]).catch(
     (error: unknown) => {
       console.error(error);
       return null;
@@ -27,9 +29,10 @@ async function CountriesContent({
 
   if (!data) {
     return (
-      <p className="countries-message" role="alert">
-        The catalog is unavailable right now. Please try again in a moment.
-      </p>
+      <div className="countries-message" role="alert">
+        <p>The catalog is unavailable right now.</p>
+        <RetryButton />
+      </div>
     );
   }
 

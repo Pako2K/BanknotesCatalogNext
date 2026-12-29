@@ -48,6 +48,13 @@ The Countries pages read from `banknotes-api`. Start the API, copy
 `.env.example` to `.env.local` and set the URL and the API's `INTERNAL_API_KEY`.
 The key is used only on the server.
 
+## Catalog data and errors
+
+The country and currency lists are cached on the web server for 5 minutes
+(10 at most). The API caches them for an hour, so direct database changes can
+take about 1 hour 10 minutes to appear. If a list cannot be loaded, the home
+card shows no count and navigation keeps working. The Countries page offers Retry.
+
 ## Countries page
 
 `/browse/countries` lists geographic entities and filters them by continent

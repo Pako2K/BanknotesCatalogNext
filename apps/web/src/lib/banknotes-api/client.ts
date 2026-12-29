@@ -2,7 +2,7 @@
  * Server-side client of the Banknote Catalog API. The API key must never reach
  * the browser: import this module only from server components or route handlers.
  */
-import type { Continent, GeographicEntity } from "./types.ts";
+import type { Continent, Currency, GeographicEntity } from "./types.ts";
 
 const API_PREFIX = "/banknotes-catalog/api/v1";
 const TIMEOUT_MS = 5000;
@@ -40,3 +40,6 @@ export const getGeographicEntities = () =>
 
 export const getGeographicEntity = (id: number) =>
   get<GeographicEntity>(`/geographic-entities/${id}`);
+
+export const getCurrencies = () => 
+  get<Currency[]>("/currencies");
