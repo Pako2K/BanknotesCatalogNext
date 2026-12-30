@@ -12,9 +12,9 @@
   justify-content: space-between;
   gap: 16px;
   min-height: calc(var(--header-height) + 110px);
-  margin: 0px 0 0px;
+  margin: 0;
   padding: 20px clamp(16px, 3vw, 36px);
-  
+
   background:
     linear-gradient(90deg,
       rgba(250, 250, 248, 0.95) 30%,
@@ -42,118 +42,6 @@
   margin-top: 28px;
 }
 
-.country-stats h2 {
-  margin: 0;
-  font-size: 1.25rem;
-}
-
-.country-list {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Same card treatment as the home menu */
-.country-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 16px 12px 12px;
-  border: 1px solid var(--border);
-  border-radius: 0.6rem;
-  background: var(--surface);
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-  transition: border 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-}
-
-.country-row:hover,
-.country-row:focus-visible {
-  border-color: var(--primary);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.12);
-}
-
-.country-row__flag {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 72px;
-  height: 48px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-}
-
-.country-row__flag img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.country-row__flag--placeholder {
-  border: 1px dashed var(--primary);
-  color: var(--primary);
-  background: var(--primary-tint);
-}
-
-.country-row__text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.country-row__text strong {
-  font-family: var(--font-heading), serif;
-  font-size: 1.15rem;
-}
-
-.country-row__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.country-row__code {
-  color: var(--muted);
-}
-
-.country-row__continent {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-/* Only when a country code comes before it */
-.country-row__code + .country-row__continent::before {
-  content: "·";
-  margin-right: 6px;
-}
-
-.country-row__arrow {
-  color: var(--primary);
-  font-size: 1.2rem;
-}
-
-/* Dark green panel, like the "My Collection" card on the home page */
-.country-stats {
-  padding: 20px;
-  border-radius: 0.75rem;
-  color: var(--on-primary-muted);
-  background: var(--primary);
-  font-size: 0.88rem;
-}
-
-.country-stats h2 {
-  color: var(--highlight);
-}
-
 .countries-message {
   margin: 0;
   padding: 24px 16px;
@@ -172,7 +60,7 @@
 @media (max-width: 580px) {
   .countries-header {
     min-height: 0;
-    margin: 0px 0 12px;
+    margin: 0 0 12px;
     padding: 14px;
     background:
       linear-gradient(90deg,
@@ -188,15 +76,5 @@
 
   .countries-layout {
     margin-top: 20px;
-  }
-
-  .country-row {
-    gap: 12px;
-    padding: 10px;
-  }
-
-  .country-row__flag {
-    width: 56px;
-    height: 38px;
   }
 }

@@ -1,3 +1,5 @@
+import "./country-stats.css";
+
 /** Reserved area for the statistics of the current selection (to be defined). */
 export function CountryStats() {
   return (

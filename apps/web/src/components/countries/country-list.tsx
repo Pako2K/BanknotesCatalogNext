@@ -5,6 +5,8 @@ import Link from "next/link";
 
 import type { Continent, GeographicEntity } from "@/lib/banknotes-api/types";
 
+import "./country-list.css";
+
 type CountryListProps = {
   countries: GeographicEntity[];
   continents: Continent[];

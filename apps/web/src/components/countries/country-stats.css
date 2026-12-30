@@ -1,0 +1,14 @@
+/* Dark green panel, like the "My Collection" card on the home page */
+.country-stats {
+  padding: 20px;
+  border-radius: 0.75rem;
+  color: var(--on-primary-muted);
+  background: var(--primary);
+  font-size: 0.88rem;
+}
+
+.country-stats h2 {
+  margin: 0;
+  color: var(--highlight);
+  font-size: 1.25rem;
+}

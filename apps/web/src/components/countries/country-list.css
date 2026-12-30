@@ -1,0 +1,107 @@
+.country-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Same card treatment as the home menu */
+.country-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+  transition: border 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.country-row:hover,
+.country-row:focus-visible {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.12);
+}
+
+.country-row__flag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 48px;
+}
+
+.country-row__flag img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.country-row__flag--placeholder {
+  border: 1px dashed var(--primary);
+  border-radius: 6px;
+  color: var(--primary);
+  background: var(--primary-tint);
+}
+
+.country-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.country-row__text strong {
+  font-family: var(--font-heading), serif;
+  font-size: 1.15rem;
+}
+
+.country-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.country-row__code {
+  color: var(--muted);
+}
+
+.country-row__continent {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Only when a country code comes before it */
+.country-row__code + .country-row__continent::before {
+  content: "·";
+  margin-right: 6px;
+}
+
+.country-row__arrow {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 580px) {
+  .country-row {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .country-row__flag {
+    width: 56px;
+    height: 38px;
+  }
+}
