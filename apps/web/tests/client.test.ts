@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, mock, test } from "node:test";
 
-import { ApiError, getContinents, getGeographicEntity } from "../src/lib/banknotes-api/client.ts";
+import {
+  ApiError,
+  getContinents,
+  getEntityTypes,
+  getGeographicEntity,
+} from "../src/lib/banknotes-api/client.ts";
 
 beforeEach(() => {
   process.env.BANKNOTES_API_URL = "http://api.test/";
@@ -18,6 +23,17 @@ test("calls the versioned endpoint with the API key", async () => {
   assert.deepEqual(await getContinents(), []);
   const [url, init] = fetchMock.mock.calls[0].arguments;
   assert.equal(url, "http://api.test/banknotes-catalog/api/v1/continents");
+  assert.deepEqual(init?.headers, { "X-API-Key": "secret" });
+});
+
+test("fetches entity types from the versioned endpoint", async () => {
+  const fetchMock = mock.method(globalThis, "fetch", async () =>
+    Response.json([]),
+  );
+
+  assert.deepEqual(await getEntityTypes(), []);
+  const [url, init] = fetchMock.mock.calls[0].arguments;
+  assert.equal(url, "http://api.test/banknotes-catalog/api/v1/geographic-entity-types");
   assert.deepEqual(init?.headers, { "X-API-Key": "secret" });
 });
 

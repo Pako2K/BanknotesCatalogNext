@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { CountriesView } from "@/components/countries/countries-view";
 import { RetryButton } from "@/components/retry-button";
-import { getCachedGeographicEntities } from "@/lib/banknotes-api/cached";
+import { getCachedEntityTypes, getCachedGeographicEntities } from "@/lib/banknotes-api/cached";
 import { getContinents } from "@/lib/banknotes-api/client";
 import { parseFilters, type SearchParams } from "@/lib/countries/filters";
 
@@ -20,12 +20,14 @@ async function CountriesContent({
   await connection();
   const params = await searchParams;
 
-  const data = await Promise.all([getContinents(), getCachedGeographicEntities()]).catch(
-    (error: unknown) => {
-      console.error(error);
-      return null;
-    },
-  );
+  const data = await Promise.all([
+    getContinents(),
+    getCachedEntityTypes(),
+    getCachedGeographicEntities(),
+  ]).catch((error: unknown) => {
+    console.error(error);
+    return null;
+  });
 
   if (!data) {
     return (
@@ -36,10 +38,11 @@ async function CountriesContent({
     );
   }
 
-  const [continents, entities] = data;
+  const [continents, entityTypes, entities] = data;
   return (
     <CountriesView
       continents={continents}
+      entityTypes={entityTypes}
       entities={entities}
       filters={parseFilters(params, continents)}
     />

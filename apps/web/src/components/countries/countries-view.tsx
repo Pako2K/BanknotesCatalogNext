@@ -1,4 +1,5 @@
-import type { Continent, GeographicEntity } from "@/lib/banknotes-api/types";
+import type { Continent, EntityType, GeographicEntity } from "@/lib/banknotes-api/types";
+
 import {
   buildCountriesHref,
   filterCountries,
@@ -15,11 +16,12 @@ import { CountryStats } from "./country-stats";
 
 type CountriesViewProps = {
   continents: Continent[];
+  entityTypes: EntityType[];
   entities: GeographicEntity[];
   filters: CountryFilters;
 };
 
-export function CountriesView({ continents, entities, filters }: CountriesViewProps) {
+export function CountriesView({ continents, entityTypes, entities, filters }: CountriesViewProps) {
   const countries = filterCountries(entities, filters);
   // The counts follow the search, so they show where the matches are.
   const found = entities.filter((entity) => matchesQuery(entity, filters.query));
@@ -44,6 +46,7 @@ export function CountriesView({ continents, entities, filters }: CountriesViewPr
         <section aria-labelledby="country-list-title">
           <CountryList
             countries={countries}
+            entityTypes={entityTypes}
             continents={continents}
             showContinent={!filters.continent}
           />

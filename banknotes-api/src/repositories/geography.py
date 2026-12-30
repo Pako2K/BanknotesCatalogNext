@@ -11,7 +11,9 @@ _BASE_QUERY = """
         ge.primary_continent_id,
         ge.secondary_continent_id,
         ge.description,
-        latest_flag.storage_key AS flag_storage_key
+        latest_flag.storage_key AS flag_storage_key,
+        lifespan.valid_from,
+        lifespan.valid_to
     FROM app.geographic_entity AS ge
     LEFT JOIN LATERAL (
         SELECT gef.storage_key
@@ -22,6 +24,16 @@ _BASE_QUERY = """
             gef.valid_from_year DESC
         LIMIT 1
     ) AS latest_flag ON true
+    LEFT JOIN LATERAL (
+        SELECT
+            MIN(gen.valid_from_year) AS valid_from,
+            CASE
+                WHEN BOOL_OR(gen.valid_to_year IS NULL) THEN NULL
+                ELSE MAX(gen.valid_to_year)
+            END AS valid_to
+        FROM app.geographic_entity_name_period AS gen
+        WHERE gen.geographic_entity_id = ge.id
+    ) AS lifespan ON true
 """
 
 

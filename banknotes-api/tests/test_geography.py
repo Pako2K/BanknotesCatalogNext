@@ -33,6 +33,8 @@ async def test_get_geographic_entities_list_and_cache(client: AsyncClient) -> No
             "primary_continent_id",
             "secondary_continent_id",
             "description",
+            "valid_from",
+            "valid_to",
         }
         assert expected_keys.issubset(data[0].keys())
 

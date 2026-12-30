@@ -6,6 +6,14 @@ export type Continent = {
   sort_order: number;
 };
 
+export type EntityType = {
+  id: number;
+  code: string;
+  display_name: string;
+  description: string;
+  sort_order: number;
+};
+
 export type GeographicEntity = {
   id: number;
   short_name: string;
@@ -15,6 +23,8 @@ export type GeographicEntity = {
   secondary_continent_id: number | null;
   description: string;
   flag_storage_key?: string | null;
+  valid_from: number | null;
+  valid_to: number | null;
 };
 
 export type CatalogStats = {

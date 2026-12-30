@@ -1,6 +1,6 @@
 .country-list {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -10,8 +10,8 @@
 .country-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 16px 12px 12px;
+  gap: 14px;
+  padding: 8px 14px 8px 10px;
   border: 1px solid var(--border);
   border-radius: 0.6rem;
   background: var(--surface);
@@ -31,8 +31,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 72px;
-  height: 48px;
+  width: 48px;
+  height: 32px;
 }
 
 .country-row__flag img {
@@ -47,7 +47,7 @@
 
 .country-row__flag--placeholder {
   border: 1px dashed var(--primary);
-  border-radius: 6px;
+  border-radius: 5px;
   color: var(--primary);
   background: var(--primary-tint);
 }
@@ -56,52 +56,80 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
   min-width: 0;
+}
+
+.country-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
 }
 
 .country-row__text strong {
   font-family: var(--font-heading), serif;
-  font-size: 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.2;
+}
+
+.country-row__type {
+  padding: 1px 7px;
+  border: 1px solid #d6d3c7;
+  border-radius: 999px;
+  color: #18362b;
+  background: #f3f2ec;
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
 }
 
 .country-row__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
+  gap: 5px;
+  font-size: 0.64rem;
   font-weight: 700;
+  line-height: 1.25;
 }
 
-.country-row__code {
+.country-row__code,
+.country-row__continent,
+.country-row__dates {
   color: var(--muted);
 }
 
-.country-row__continent {
-  color: var(--muted);
+.country-row__continent,
+.country-row__dates {
   font-weight: 600;
 }
 
-/* Only when a country code comes before it */
-.country-row__code + .country-row__continent::before {
+.country-row__dates {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Automatic dot separator between any consecutive metadata items */
+.country-row__meta > span + span::before {
   content: "·";
-  margin-right: 6px;
+  margin-right: 5px;
+  font-weight: 700;
 }
 
 .country-row__arrow {
   color: var(--primary);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 
 @media (max-width: 580px) {
   .country-row {
-    gap: 12px;
-    padding: 10px;
+    gap: 10px;
+    padding: 7px 10px 7px 8px;
   }
 
   .country-row__flag {
-    width: 56px;
-    height: 38px;
+    width: 45px;
+    height: 30px;
   }
 }
