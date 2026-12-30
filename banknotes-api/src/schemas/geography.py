@@ -11,3 +11,4 @@ class GeographicEntityOut(BaseModel):
     primary_continent_id: int
     secondary_continent_id: int | None
     description: str
+    flag_storage_key: str | None = None

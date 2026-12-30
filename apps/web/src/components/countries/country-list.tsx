@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 
 import type { Continent, GeographicEntity } from "@/lib/banknotes-api/types";
@@ -9,14 +12,46 @@ type CountryListProps = {
   showContinent: boolean;
 };
 
-/** Stands in for the flag until the catalog provides flag images. */
+const MEDIA_BASE_URL = (process.env.NEXT_PUBLIC_MEDIA_BASE_URL || "/media/flags").replace(
+  /\/$/,
+  ""
+);
+
 function FlagPlaceholder() {
   return (
-    <span className="country-row__flag" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <span className="country-row__flag country-row__flag--placeholder" aria-hidden="true">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M5 21V4M5 5h12l-2.5 4L17 13H5" />
       </svg>
+    </span>
+  );
+}
+
+function CountryFlag({ storageKey }: { storageKey?: string | null }) {
+  const [hasError, setHasError] = useState(false);
+
+  if (!storageKey || hasError) {
+    return <FlagPlaceholder />;
+  }
+
+  return (
+    <span className="country-row__flag" aria-hidden="true">
+      <img
+        src={`${MEDIA_BASE_URL}/${storageKey}`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onError={() => setHasError(true)}
+      />
     </span>
   );
 }
@@ -39,7 +74,7 @@ export function CountryList({ countries, continents, showContinent }: CountryLis
           // Admin actions (edit) go inside the <li>, next to the link.
           <li key={country.id}>
             <Link className="country-row" href={`/browse/countries/${country.id}`}>
-              <FlagPlaceholder />
+              <CountryFlag storageKey={country.flag_storage_key} />
               <span className="country-row__text">
                 <strong>{country.short_name}</strong>
                 <span className="country-row__meta">

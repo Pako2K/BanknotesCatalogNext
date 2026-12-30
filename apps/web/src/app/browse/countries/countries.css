@@ -81,8 +81,20 @@
   flex-shrink: 0;
   width: 72px;
   height: 48px;
-  border: 1px dashed var(--primary);
+  overflow: hidden;
+  border: 1px solid var(--border);
   border-radius: 6px;
+  background: var(--surface);
+}
+
+.country-row__flag img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.country-row__flag--placeholder {
+  border: 1px dashed var(--primary);
   color: var(--primary);
   background: var(--primary-tint);
 }

@@ -2,23 +2,34 @@ from psycopg import AsyncConnection
 
 from src.schemas.geography import GeographicEntityOut
 
-_SELECT_COLUMNS = """
-    id,
-    short_name,
-    entity_type_id,
-    iso_3166_1_3,
-    primary_continent_id,
-    secondary_continent_id,
-    description
+_BASE_QUERY = """
+    SELECT
+        ge.id,
+        ge.short_name,
+        ge.entity_type_id,
+        ge.iso_3166_1_3,
+        ge.primary_continent_id,
+        ge.secondary_continent_id,
+        ge.description,
+        latest_flag.storage_key AS flag_storage_key
+    FROM app.geographic_entity AS ge
+    LEFT JOIN LATERAL (
+        SELECT gef.storage_key
+        FROM app.geographic_entity_flag AS gef
+        WHERE gef.geographic_entity_id = ge.id
+        ORDER BY
+            (gef.valid_to_year IS NULL) DESC,
+            gef.valid_from_year DESC
+        LIMIT 1
+    ) AS latest_flag ON true
 """
 
 
 async def list_geographic_entities(conn: AsyncConnection) -> list[GeographicEntityOut]:
     """Fetch all geographic entities ordered by id."""
     query = f"""
-        SELECT {_SELECT_COLUMNS}
-        FROM app.geographic_entity
-        ORDER BY id;
+        {_BASE_QUERY}
+        ORDER BY ge.id;
     """
     async with conn.cursor() as cur:
         await cur.execute(query)
@@ -31,9 +42,8 @@ async def get_geographic_entity_by_id(
 ) -> GeographicEntityOut | None:
     """Fetch a single geographic entity by primary key."""
     query = f"""
-        SELECT {_SELECT_COLUMNS}
-        FROM app.geographic_entity
-        WHERE id = %s;
+        {_BASE_QUERY}
+        WHERE ge.id = %s;
     """
     async with conn.cursor() as cur:
         await cur.execute(query, (entity_id,))

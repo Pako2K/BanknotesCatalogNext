@@ -14,6 +14,7 @@ export type GeographicEntity = {
   primary_continent_id: number;
   secondary_continent_id: number | null;
   description: string;
+  flag_storage_key?: string | null;
 };
 
 export type CatalogStats = {
