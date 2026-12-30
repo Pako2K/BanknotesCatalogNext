@@ -3,11 +3,13 @@
 The schema is implemented by the ordered transactional migrations
 [`000_bookkeeping.sql`](../../database/migrations/000_bookkeeping.sql),
 [`001_lookup.sql`](../../database/migrations/001_lookup.sql),
-[`002_seed_lookup.sql`](../../database/migrations/002_seed_lookup.sql), and
+[`002_seed_lookup.sql`](../../database/migrations/002_seed_lookup.sql),
 [`003_geography.sql`](../../database/migrations/003_geography.sql),
 [`004_currency.sql`](../../database/migrations/004_currency.sql),
-[`005_banknote.sql`](../../database/migrations/005_banknote.sql), and
-[`006_collection.sql`](../../database/migrations/006_collection.sql).
+[`005_banknote.sql`](../../database/migrations/005_banknote.sql),
+[`006_collection.sql`](../../database/migrations/006_collection.sql),
+[`007_issue_year_index.sql`](../../database/migrations/007_issue_year_index.sql),
+[`008_geography_flag.sql`](../../database/migrations/008_geography_flag.sql).
 They create migration tracking, lookup tables and data, geography, currency,
 banknote catalog, account, and collection tables, indexes, triggers, and views.
 Apply them once per environment in numeric order with the migrator role.
@@ -32,6 +34,7 @@ banknote_variant 1 ── * collection_item * ── 1 user_account             
 geographic_entity 1 ── * geographic_entity_name_period                              ==> Entities can change their official names
 geographic_entity * ── * geographic_entity through geographic_entity_relation       ==> Entities can have multiple relations to other entities
 geographic_entity * ── * geographic_entity_group through geographic_entity_group_member ==> Entities can be grouped for instance to represent historical continuity of a territory
+geographic_entity 1 ── * geographic_entity_flag                                     ==> Flags change over time, with or without a name change
 ```
 
 ## Tables and fields
@@ -80,6 +83,7 @@ and descriptions are user-facing text, and sort fields control display order.
 | `issuing_authority` | `name` | Organization responsible for issuing a series. |
 | `issuing_authority_geography` | `issuing_authority_id`, `geographic_entity_id`, `valid_from?`, `valid_to?` | The authority's geographic affiliation over time. |
 | `currency_geography` | `currency_id`, `geographic_entity_id`, `relation_type_id`, `valid_from?`, `valid_to?`, `notes?` | A currency's relationship to an entity. |
+| `geographic_entity_flag` | `geographic_entity_id`, `storage_key`, `valid_from_year`, `valid_to_year?`, `notes?` | Dated flags of an entity. `storage_key` is the image file name; the file is stored outside the database and the repository. One flag per entity and start year, and at most one with no end year. |
 
 ### Banknote catalog
 
@@ -129,6 +133,10 @@ and descriptions are user-facing text, and sort fields control display order.
   name change alone uses another name-period row. ISO codes are optional
   identifiers, not primary keys or assertions of recognition. Groups support
   combined searches without merging entities.
+- Flags belong to the geographic entity, not to a name period, because they
+  can change independently of names. The flag shown for an entity is the one
+  with no end year, otherwise the one with the latest start year.
+- `banknote_variant.issue_year` is indexed for year browsing and statistics.
 - Currency-level geography, authority affiliation, and series geography
   record different facts. `currency_geography_relation_type` distinguishes:
   issuing jurisdiction; authorized to issue and use by agreement; legal tender

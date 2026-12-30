@@ -13,6 +13,8 @@ A web-first catalog and personal collection manager. See [plan.md](./plan.md) fo
 - `database/seeds/` — optional synthetic development data only.
 - `banknotes-api/` — Python 3.12+ / FastAPI REST service providing internal JSON read/write access to PostgreSQL with in-memory TTL caching.
 - `docs/` — architecture, database design, and operational documentation.
+- `media/` — local image files such as `media/flags/`; not in Git. Back it up
+  together with the database.
 
 The clients should use server/API boundaries for data access. Keep database access and credentials on the server; do not put real user data, credentials, database files, or unlicensed catalog content in Git.
 

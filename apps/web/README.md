@@ -63,6 +63,20 @@ The continent filter in `src/components/continent-filter/` is shared, for reuse
 by other pages. `/browse/countries/[id]` is a placeholder for the country details.
 See `src/lib/countries/filters.ts` for how to add filters.
 
+## Country flags
+
+The API returns `flag_storage_key` for each entity. The browser loads
+`/media/flags/<key>`, served by `src/app/media/[...path]/route.ts`. A placeholder
+appears when the key or the file is missing.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `LOCAL_MEDIA_ROOT` | `media` (relative to `apps/web`) | Folder the media route reads. Use `../../media`. |
+| `NEXT_PUBLIC_MEDIA_BASE_URL` | `/media/flags` | Base URL of flag images; set before building. |
+
+Media files are public (no login or API key) and cached for one hour.
+Supported types: SVG, PNG, WebP and JPG.
+
 ## Tests
 
 `npm test` runs the unit tests in `tests/` with Node's built-in runner (Node 22.18 or later).

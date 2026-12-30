@@ -20,5 +20,5 @@ CREATE UNIQUE INDEX geographic_entity_flag_one_current_idx
 -- Record migration
 -- =================================================================================================
 INSERT INTO migration_meta.schema_migrations (version, description)
-VALUES ('009', 'Create table to link flags');
+VALUES ('008', 'Create table to link flags');
 COMMIT;

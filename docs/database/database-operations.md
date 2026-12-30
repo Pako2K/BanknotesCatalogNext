@@ -70,9 +70,12 @@ psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-D
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/004_currency.sql
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/005_banknote.sql
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/006_collection.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/007_issue_year_index.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/008_geography_flag.sql
 ```
 
-Each file is transactional and records its version in `migration_meta.schema_migrations`. The lookup migration creates lookup tables and indexes; the seed migration adds lookup data. The geography and currency migrations create their respective domain tables and indexes. The banknote migration creates issuing authorities, series, types, variants, tags, references, triggers, and views. The collection migration creates accounts and collection tables. Check the migration records before applying files; do not run the same version twice.
+Files `001` to `006` are transactional. `007` and `008` have no `BEGIN`, so each
+statement commits on its own. Files `001` to `008` record a version in `migration_meta.schema_migrations`. The lookup migration creates lookup tables and indexes; the seed migration adds lookup data. The geography and currency migrations create their respective domain tables and indexes. The banknote migration creates issuing authorities, series, types, variants, tags, references, triggers, and views. The collection migration creates accounts and collection tables. Check the migration records before applying files; do not run the same version twice.
 
 Check whether a version is already applied with:
 
@@ -90,9 +93,23 @@ psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-
 psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/004_currency.sql
 psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/005_banknote.sql
 psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/006_collection.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/007_issue_year_index.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/008_geography_flag.sql
 ```
 
 ## Future schema changes
 
 Put each subsequent table/key/relation change in a new numbered SQL file under `database/migrations/`. Apply it to DEV, verify, then apply the same file to PROD. Never edit a migration already applied to an environment. Migrations should be transactional where PostgreSQL supports it and should record their version in `migration_meta.schema_migrations`. Seeds are optional synthetic test data in `database/seeds/`.
 
+## DEV seed data
+
+Optional test data, for DEV only. Apply after all migrations, in this order, once:
+
+```text
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/seeds/001_dev_geography.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/seeds/002_dev_banknotes.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/seeds/003_dev_collection.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/seeds/004_dev_flags.sql
+```
+
+The flag seed stores file names only. Add the image files separately.
