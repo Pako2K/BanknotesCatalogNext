@@ -102,7 +102,7 @@ export function buildCountriesHref({
   if (validToMax != null) query.set("toMax", String(validToMax));
 
   const search = query.toString();
-  return search ? `/browse/countries?${search}` : "/browse/countries";
+  return search ? `/browse/countries?${search}` : "/browse/countries?reset=1";
 }
 
 export function isInContinent(
@@ -228,4 +228,18 @@ export function toggleEntityType(
     return { ...filters, entityTypeCodes: [] };
   }
   return { ...filters, entityTypeCodes: next };
+}
+
+
+export const COUNTRIES_FILTER_COOKIE = "countries_filters";
+
+/** Converts a saved cookie query string back into SearchParams. */
+export function cookieToSearchParams(rawCookie: string | undefined): SearchParams {
+  if (!rawCookie) return {};
+  const urlParams = new URLSearchParams(rawCookie);
+  const result: SearchParams = {};
+  urlParams.forEach((value, key) => {
+    result[key] = value;
+  });
+  return result;
 }

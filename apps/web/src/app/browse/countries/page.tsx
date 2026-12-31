@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
@@ -6,7 +7,12 @@ import { CountriesView } from "@/components/countries/countries-view";
 import { RetryButton } from "@/components/retry-button";
 import { getCachedEntityTypes, getCachedGeographicEntities } from "@/lib/banknotes-api/cached";
 import { getContinents } from "@/lib/banknotes-api/client";
-import { parseFilters, type SearchParams } from "@/lib/countries/filters";
+import {
+  COUNTRIES_FILTER_COOKIE,
+  cookieToSearchParams,
+  parseFilters,
+  type SearchParams,
+} from "@/lib/countries/filters";
 
 import "./countries.css";
 
@@ -19,6 +25,22 @@ async function CountriesContent({
 }) {
   await connection();
   const params = await searchParams;
+  const cookieStore = await cookies();
+
+  const hasUrlParams = Object.keys(params).length > 0;
+  const isReset = params.reset === "1";
+
+  // Extract raw saved cookie only when landing on a clean /browse/countries URL
+  const savedCookie =
+    !isReset && !hasUrlParams
+      ? decodeURIComponent(cookieStore.get(COUNTRIES_FILTER_COOKIE)?.value ?? "")
+      : undefined;
+
+  const effectiveParams: SearchParams = isReset
+    ? {}
+    : hasUrlParams
+      ? params
+      : cookieToSearchParams(savedCookie);
 
   const data = await Promise.all([
     getContinents(),
@@ -44,7 +66,8 @@ async function CountriesContent({
       continents={continents}
       entityTypes={entityTypes}
       entities={entities}
-      filters={parseFilters(params, continents, entityTypes)}
+      filters={parseFilters(effectiveParams, continents, entityTypes)}
+      restoredQueryString={savedCookie || undefined}
     />
   );
 }

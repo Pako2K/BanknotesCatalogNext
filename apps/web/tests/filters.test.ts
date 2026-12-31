@@ -8,6 +8,8 @@ import type {
 } from "../src/lib/banknotes-api/types.ts";
 import {
   buildCountriesHref,
+  COUNTRIES_FILTER_COOKIE,
+  cookieToSearchParams,
   filterCountries,
   parseFilters,
   selectAllEntityTypes,
@@ -107,8 +109,8 @@ describe("parseFilters & buildCountriesHref", () => {
     assert.equal(parsed.activeInYear, 1914);
     assert.equal(parsed.validFromMin, 1800);
     assert.equal(parsed.validFromMax, 1950);
-    assert.equal(parsed.validToMin, 1900);
-    assert.equal(parsed.validToMax, 1990);
+    assert.equal(parsed.validToMin, undefined);
+    assert.equal(parsed.validToMax, undefined);
   });
 
   test("falls back safely on invalid status or non-numeric years", () => {
@@ -123,7 +125,7 @@ describe("parseFilters & buildCountriesHref", () => {
     assert.equal(parsed.validFromMin, undefined);
   });
 
-  test("serializes active filters into a clean query string", () => {
+  test("serializes active filters into a clean query string and uses ?reset=1 when empty", () => {
     const href = buildCountriesHref(
       baseFilters({
         continent: continents[0],
@@ -138,7 +140,7 @@ describe("parseFilters & buildCountriesHref", () => {
       href,
       "/browse/countries?continent=europe&q=aus&status=extinct&type=historic_state&year=1914",
     );
-    assert.equal(buildCountriesHref(baseFilters()), "/browse/countries");
+    assert.equal(buildCountriesHref(baseFilters()), "/browse/countries?reset=1");
   });
 });
 
@@ -228,5 +230,62 @@ describe("filter toggle helpers", () => {
 
     state = toggleEntityType(baseFilters({ entityTypeCodes: ["state"] }), "territory", allCodes);
     assert.deepEqual(selectAllEntityTypes(state).entityTypeCodes, []);
+  });
+});
+
+describe("cookieToSearchParams & cookie persistence round-trip", () => {
+  test("exports expected cookie key and handles empty/undefined values", () => {
+    assert.equal(COUNTRIES_FILTER_COOKIE, "countries_filters");
+    assert.deepEqual(cookieToSearchParams(undefined), {});
+    assert.deepEqual(cookieToSearchParams(""), {});
+  });
+
+  test("parses encoded cookie query strings back into SearchParams", () => {
+    const parsed = cookieToSearchParams(
+      "continent=asia&q=%C3%85land+Islands&status=extinct&type=state%2Cterritory&year=-500",
+    );
+    assert.deepEqual(parsed, {
+      continent: "asia",
+      q: "Åland Islands",
+      status: "extinct",
+      type: "state,territory",
+      year: "-500",
+    });
+  });
+
+  test("round-trips buildCountriesHref -> cookieToSearchParams -> parseFilters", () => {
+    const original = baseFilters({
+      continent: continents[1],
+      query: "turkey",
+      status: "extinct",
+      entityTypeCodes: ["state", "territory"],
+      activeInYear: 1923,
+      validFromMin: 1900,
+      validFromMax: 1930,
+      validToMin: 1940,
+      validToMax: 1950,
+    });
+
+    const href = buildCountriesHref(original);
+    const rawQuery = href.split("?")[1];
+    const restored = parseFilters(
+      cookieToSearchParams(rawQuery),
+      continents,
+      entityTypes,
+    );
+
+    assert.deepEqual(restored, original);
+  });
+
+  test("restores empty filters cleanly when ?reset=1 is parsed", () => {
+    const href = buildCountriesHref(baseFilters());
+    const rawQuery = href.split("?")[1];
+    const restored = parseFilters(
+      cookieToSearchParams(rawQuery),
+      continents,
+      entityTypes,
+    );
+
+    assert.deepEqual(restored, baseFilters());
   });
 });

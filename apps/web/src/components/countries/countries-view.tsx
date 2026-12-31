@@ -11,6 +11,8 @@ import {
   type CountryFilters,
 } from "@/lib/countries/filters";
 
+import { FilterCookieSync } from "./filter-cookie-sync";
+
 import { ContinentFilter } from "@/components/continent-filter/continent-filter";
 import { SearchBox } from "@/components/search-box/search-box";
 import { CountryList } from "./country-list";
@@ -21,15 +23,23 @@ type CountriesViewProps = {
   entityTypes: EntityType[];
   entities: GeographicEntity[];
   filters: CountryFilters;
+  restoredQueryString?: string;
 };
 
-export function CountriesView({ continents, entityTypes, entities, filters }: CountriesViewProps) {
+export function CountriesView({
+  continents,
+  entityTypes,
+  entities,
+  filters,
+  restoredQueryString,
+}: CountriesViewProps) {
   const countries = filterCountries(entities, filters, entityTypes);
   // The counts follow the search, so they show where the matches are.
   const found = entities.filter((entity) => matchesQuery(entity, filters.query));
 
   return (
     <>
+      <FilterCookieSync restoredQueryString={restoredQueryString} />
       {/* Main filter. Secondary filters go below it, inside this container. */}
       <div className="countries-filters">
         <ContinentFilter
