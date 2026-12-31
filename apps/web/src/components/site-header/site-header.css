@@ -48,7 +48,7 @@
 
 @keyframes header-solid {
   to {
-    background-color: var(--f5f3ed);
+    background-color: #f5f3ed;
   }
 }
 
@@ -270,7 +270,7 @@
   width: 100%;
 }
 
-main-nav__link--active {
+.main-nav__link--active {
   color: var(--primary);
   font-weight: 700;
 }
@@ -310,7 +310,7 @@ main-nav__link--active {
   padding: 6px;
   list-style: none;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: 0 16px 40px rgba(24, 54, 43, 0.16);
 }
@@ -320,7 +320,7 @@ main-nav__link--active {
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   color: var(--muted);
   font-family: inherit;
   font-size: 0.94rem;

@@ -1,8 +1,8 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import Hero from "@/components/hero";
-import Menu from "@/components/menu";
+import Hero from "@/components/home-page/hero";
+import Menu from "@/components/site-header/menu";
 import { getCachedCatalogStats } from "@/lib/banknotes-api/cached";
 import { getCatalogBadges } from "@/lib/catalog-badges";
 

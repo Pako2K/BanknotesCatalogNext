@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { SecondaryFilters } from "./secondary-filters";
 import type { Continent, EntityType, GeographicEntity } from "@/lib/banknotes-api/types";
 
 import {
@@ -22,7 +24,7 @@ type CountriesViewProps = {
 };
 
 export function CountriesView({ continents, entityTypes, entities, filters }: CountriesViewProps) {
-  const countries = filterCountries(entities, filters);
+  const countries = filterCountries(entities, filters, entityTypes);
   // The counts follow the search, so they show where the matches are.
   const found = entities.filter((entity) => matchesQuery(entity, filters.query));
 
@@ -38,8 +40,9 @@ export function CountriesView({ continents, entityTypes, entities, filters }: Co
             found.filter((entity) => isInContinent(entity, continent.id)).length
           }
         >
-          <SearchBox query={filters.query ?? ""} placeholder="Search countries or codes…" />
+        <SearchBox query={filters.query ?? ""} placeholder="Search countries or codes…" />
         </ContinentFilter>
+        {createElement(SecondaryFilters, { entityTypes, filters })}  
       </div>
 
       <div className="countries-layout">

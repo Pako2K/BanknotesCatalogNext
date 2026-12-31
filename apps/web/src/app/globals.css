@@ -1,4 +1,17 @@
 :root {
+  /* Unified corner radii */
+  --radius-card: 0.48rem;     /* 12px: filter drawer, stats panel, empty state */
+  --radius-control: 0.44rem;  /* 8px: continent pills, territory chips, status track, search box */
+  --radius-thumb: 0.38rem;    /* 6px: inner sliding pill inside segmented control */
+
+  /* Rich engraved forest-seal active state with warm brass (--accent) rim */
+  /* Brighter engraved emerald-jade seal with visible diagonal sheen & brass rim */
+  --seal-bg: linear-gradient(135deg, #3a8263 0%, #265c44 52%, #1b4634 100%);
+  --seal-border: #8c7238;
+  --seal-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 5px rgba(27, 70, 52, 0.22);
+      
   --background: #fafaf8;
   --surface: #ffffff;
   --surface-soft: #ebe8df;

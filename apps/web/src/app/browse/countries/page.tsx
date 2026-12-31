@@ -44,7 +44,7 @@ async function CountriesContent({
       continents={continents}
       entityTypes={entityTypes}
       entities={entities}
-      filters={parseFilters(params, continents)}
+      filters={parseFilters(params, continents, entityTypes)}
     />
   );
 }

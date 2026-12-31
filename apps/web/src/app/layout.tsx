@@ -4,8 +4,8 @@ import { Suspense } from "react";
 
 import { Inter, Source_Serif_4 } from "next/font/google";
 
-import { BottomNav } from "@/components/bottom-nav";
-import { SiteHeader } from "@/components/site-header";
+import { BottomNav } from "@/components/home-page/bottom-nav";
+import { SiteHeader } from "@/components/site-header/site-header";
 
 import "./globals.css";
 
