@@ -28,6 +28,63 @@ const STATUS_OPTIONS: { value: EntityStatus; label: string }[] = [
   { value: "extinct", label: "Extinct" },
 ];
 
+function YearInput({
+  value,
+  onCommit,
+  ...props
+}: {
+  value?: number;
+  onCommit: (rawValue: string) => void;
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange">) {
+  const [draft, setDraft] = useState(value != null ? String(value) : "");
+  const isFocused = useRef(false);
+
+  // Sync from URL only when not actively typing (e.g. Clear All / Back button)
+  useEffect(() => {
+    if (!isFocused.current) {
+      setDraft(value != null ? String(value) : "");
+    }
+  }, [value]);
+
+  const commit = (nextValue: string) => {
+    const normalized = nextValue.trim();
+    const current = value != null ? String(value) : "";
+    if (normalized !== current) {
+      onCommit(normalized);
+    }
+  };
+
+  return (
+    <input
+      {...props}
+      type="number"
+      inputMode="numeric"
+      className="secondary-filters__year-input"
+      value={draft}
+      onFocus={() => {
+        isFocused.current = true;
+      }}
+      onChange={(e) => {
+        const next = e.target.value;
+        setDraft(next);
+        // Optional: auto-apply immediately once cleared or when 4 digits are reached
+        if (next.trim() === "" || /^-?\d{4}$/.test(next.trim())) {
+          commit(next);
+        }
+      }}
+      onBlur={() => {
+        isFocused.current = false;
+        commit(draft);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.currentTarget.blur();
+        }
+      }}
+    />
+  );
+}
+
 export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -54,27 +111,23 @@ export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps
   useEffect(() => () => clearTimeout(debounceTimer.current), []);
 
   const updateYearParam = (key: string, rawValue: string) => {
-    clearTimeout(debounceTimer.current);
-    debounceTimer.current = setTimeout(() => {
-      const params = new URLSearchParams(window.location.search);
-      const trimmed = rawValue.trim();
-      if (/^-?\d{1,4}$/.test(trimmed)) {
-        params.set(key, trimmed);
-      } else {
-        params.delete(key);
-      }
-      // Keep modes mutually exclusive in the URL
-      if (key === "year") {
-        params.delete("fromMin");
-        params.delete("fromMax");
-        params.delete("toMin");
-        params.delete("toMax");
-      } else {
-        params.delete("year");
-      }
-      const search = params.toString();
-      router.replace(search ? `${pathname}?${search}` : pathname, { scroll: false });
-    }, 300);
+    const params = new URLSearchParams(window.location.search);
+    const trimmed = rawValue.trim();
+    if (/^-?\d{1,4}$/.test(trimmed)) {
+      params.set(key, trimmed);
+    } else {
+      params.delete(key);
+    }
+    if (key === "year") {
+      params.delete("fromMin");
+      params.delete("fromMax");
+      params.delete("toMin");
+      params.delete("toMax");
+    } else {
+      params.delete("year");
+    }
+    const search = params.toString();
+    router.replace(search ? `${pathname}?${search}` : pathname, { scroll: false });
   };
 
   const switchTimelineMode = (nextMode: TimelineMode) => {
@@ -229,44 +282,32 @@ export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps
             </div>
 
             {timelineMode === "existing" ? (
-              <input
-                key={`year-${filters.activeInYear ?? ""}`}
-                type="number"
-                inputMode="numeric"
-                className="secondary-filters__year-input"
-                placeholder="Year (1914)"
+              <YearInput
+                placeholder="Year"
                 aria-label="Existing in year"
-                defaultValue={filters.activeInYear ?? ""}
-                onChange={(e) => updateYearParam("year", e.target.value)}
+                value={filters.activeInYear}
+                onCommit={(val) => updateYearParam("year", val)}
               />
             ) : (
               <div className="secondary-filters__year-ranges">
                 <div className="secondary-filters__range-pair">
                   <span className="secondary-filters__range-label">Created</span>
-                  <input
-                    key={`fromMin-${filters.validFromMin ?? ""}`}
-                    type="number"
-                    inputMode="numeric"
-                    className="secondary-filters__year-input"
+                  <YearInput
                     placeholder="From"
                     aria-label="Created from year"
-                    defaultValue={filters.validFromMin ?? ""}
-                    onChange={(e) => updateYearParam("fromMin", e.target.value)}
+                    value={filters.validFromMin}
+                    onCommit={(val) => updateYearParam("fromMin", val)}
                   />
                   <span className="secondary-filters__range-dash" aria-hidden="true">–</span>
-                  <input
-                    key={`fromMax-${filters.validFromMax ?? ""}`}
-                    type="number"
-                    inputMode="numeric"
-                    className="secondary-filters__year-input"
+                  <YearInput
                     placeholder="To"
                     aria-label="Created to year"
-                    defaultValue={filters.validFromMax ?? ""}
-                    onChange={(e) => updateYearParam("fromMax", e.target.value)}
+                    value={filters.validFromMax}
+                    onCommit={(val) => updateYearParam("fromMax", val)}
                   />
                 </div>
 
-                                <div
+                <div
                   className={`secondary-filters__range-pair ${
                     isCurrentStatus ? "is-disabled" : ""
                   }`}
@@ -277,28 +318,20 @@ export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps
                   }
                 >
                   <span className="secondary-filters__range-label">Ended</span>
-                  <input
-                    key={`toMin-${filters.validToMin ?? ""}-${isCurrentStatus}`}
-                    type="number"
-                    inputMode="numeric"
-                    className="secondary-filters__year-input"
+                  <YearInput
                     placeholder="From"
                     aria-label="Ended from year"
                     disabled={isCurrentStatus}
-                    defaultValue={isCurrentStatus ? "" : (filters.validToMin ?? "")}
-                    onChange={(e) => updateYearParam("toMin", e.target.value)}
+                    value={isCurrentStatus ? undefined : filters.validToMin}
+                    onCommit={(val) => updateYearParam("toMin", val)}
                   />
                   <span className="secondary-filters__range-dash" aria-hidden="true">–</span>
-                  <input
-                    key={`toMax-${filters.validToMax ?? ""}-${isCurrentStatus}`}
-                    type="number"
-                    inputMode="numeric"
-                    className="secondary-filters__year-input"
+                  <YearInput
                     placeholder="To"
                     aria-label="Ended to year"
                     disabled={isCurrentStatus}
-                    defaultValue={isCurrentStatus ? "" : (filters.validToMax ?? "")}
-                    onChange={(e) => updateYearParam("toMax", e.target.value)}
+                    value={isCurrentStatus ? undefined : filters.validToMax}
+                    onCommit={(val) => updateYearParam("toMax", val)}
                   />
                 </div>
               </div>
