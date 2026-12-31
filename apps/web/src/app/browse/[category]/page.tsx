@@ -1,3 +1,4 @@
+import { createElement, Suspense } from "react";
 import { notFound } from "next/navigation";
 
 import { PlaceholderPage } from "@/components/placeholder-page";
@@ -25,7 +26,7 @@ export function generateStaticParams() {
   return Object.keys(categories).map((category) => ({ category }));
 }
 
-export default async function BrowsePage({
+async function CategoryContent({
   params,
 }: {
   params: Promise<{ category: string }>;
@@ -38,11 +39,21 @@ export default async function BrowsePage({
 
   const selectedCategory = categories[category as Category];
 
-  return (
-    <PlaceholderPage
-      eyebrow="Catalog browse"
-      title={selectedCategory.title}
-      description={`${selectedCategory.description} This browse view is the next catalog iteration.`}
-    />
+  return createElement(PlaceholderPage, {
+    eyebrow: "Catalog browse",
+    title: selectedCategory.title,
+    description: `${selectedCategory.description} This browse view is the next catalog iteration.`,
+  });
+}
+
+export default function BrowsePage({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
+  return createElement(
+    Suspense,
+    { fallback: <p>Loading…</p> },
+    createElement(CategoryContent, { params }),
   );
 }

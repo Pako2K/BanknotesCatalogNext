@@ -1,7 +1,8 @@
 "use client";
 
-import { createElement, useState, type CSSProperties } from "react";
+import { createElement, useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 import type { EntityType } from "@/lib/banknotes-api/types";
 import {
@@ -19,6 +20,8 @@ type SecondaryFiltersProps = {
   filters: CountryFilters;
 };
 
+type TimelineMode = "existing" | "range";
+
 const STATUS_OPTIONS: { value: EntityStatus; label: string }[] = [
   { value: "all", label: "All" },
   { value: "current", label: "Current" },
@@ -26,7 +29,69 @@ const STATUS_OPTIONS: { value: EntityStatus; label: string }[] = [
 ];
 
 export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps) {
+  const router = useRouter();
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isCurrentStatus = filters.status === "current";
+
+  const hasRangeValues =
+    filters.validFromMin != null ||
+    filters.validFromMax != null ||
+    (!isCurrentStatus && (filters.validToMin != null || filters.validToMax != null));
+
+  const [timelineMode, setTimelineMode] = useState<TimelineMode>(
+    hasRangeValues ? "range" : "existing",
+  );
+
+  // Sync mode if user navigates via Back/Forward buttons
+  useEffect(() => {
+    if (hasRangeValues) setTimelineMode("range");
+    else if (filters.activeInYear != null) setTimelineMode("existing");
+  }, [hasRangeValues, filters.activeInYear]);
+
+  const debounceTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(debounceTimer.current), []);
+
+  const updateYearParam = (key: string, rawValue: string) => {
+    clearTimeout(debounceTimer.current);
+    debounceTimer.current = setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      const trimmed = rawValue.trim();
+      if (/^-?\d{1,4}$/.test(trimmed)) {
+        params.set(key, trimmed);
+      } else {
+        params.delete(key);
+      }
+      // Keep modes mutually exclusive in the URL
+      if (key === "year") {
+        params.delete("fromMin");
+        params.delete("fromMax");
+        params.delete("toMin");
+        params.delete("toMax");
+      } else {
+        params.delete("year");
+      }
+      const search = params.toString();
+      router.replace(search ? `${pathname}?${search}` : pathname, { scroll: false });
+    }, 300);
+  };
+
+  const switchTimelineMode = (nextMode: TimelineMode) => {
+    setTimelineMode(nextMode);
+    clearTimeout(debounceTimer.current);
+    const params = new URLSearchParams(window.location.search);
+    if (nextMode === "existing") {
+      params.delete("fromMin");
+      params.delete("fromMax");
+      params.delete("toMin");
+      params.delete("toMax");
+    } else {
+      params.delete("year");
+    }
+    const search = params.toString();
+    router.replace(search ? `${pathname}?${search}` : pathname, { scroll: false });
+  };
 
   const sortedTypes = [...entityTypes].sort(
     (a, b) => a.sort_order - b.sort_order || a.id - b.id,
@@ -39,11 +104,21 @@ export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps
     STATUS_OPTIONS.findIndex((o) => o.value === filters.status),
   );
 
+  const activeDateCount =
+    (filters.activeInYear != null ? 1 : 0) +
+    (filters.validFromMin != null ? 1 : 0) +
+    (filters.validFromMax != null ? 1 : 0) +
+    (!isCurrentStatus && filters.validToMin != null ? 1 : 0) +
+    (!isCurrentStatus && filters.validToMax != null ? 1 : 0);
+
   const activeCount =
-    (filters.status !== "all" ? 1 : 0) + filters.entityTypeCodes.length;
+    (filters.status !== "all" ? 1 : 0) +
+    filters.entityTypeCodes.length +
+    activeDateCount;
 
   const clearHref = buildCountriesHref({
-    ...filters,
+    continent: filters.continent,
+    query: filters.query,
     status: "all",
     entityTypeCodes: [],
   });
@@ -92,6 +167,7 @@ export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps
         id="secondary-filters-panel"
         className={`secondary-filters__panel ${mobileOpen ? "is-open" : ""}`}
       >
+        {/* 1. Status */}
         <div className="secondary-filters__group" role="group" aria-label="Filter by status">
           <span className="secondary-filters__label">Status</span>
           <div
@@ -100,13 +176,19 @@ export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps
           >
             {STATUS_OPTIONS.map((option) => {
               const isActive = filters.status === option.value;
-              const href = buildCountriesHref({ ...filters, status: option.value });
+              const href = buildCountriesHref({
+                ...filters,
+                status: option.value,
+                ...(option.value === "current"
+                  ? { validToMin: undefined, validToMax: undefined }
+                  : {}),
+              });
               return createElement(
                 Link,
                 {
                   key: option.value,
                   href,
-                  className: "secondary-filters__segment",
+                  className:"secondary-filters__segment",
                   "aria-current": isActive ? "true" : undefined,
                   scroll: false,
                 },
@@ -116,6 +198,115 @@ export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps
           </div>
         </div>
 
+        {/* 2. Mode-Switched Lifespan / Period */}
+        <div className="secondary-filters__group" role="group" aria-label="Filter by period">
+          <span className="secondary-filters__label">Period</span>
+          <div className="secondary-filters__timeline">
+            <div
+              className="secondary-filters__mode-switch"
+              style={
+                {
+                  "--active-mode": timelineMode === "range" ? 1 : 0,
+                } as CSSProperties
+              }
+            >
+              <button
+                type="button"
+                className="secondary-filters__mode-btn"
+                aria-pressed={timelineMode === "existing"}
+                onClick={() => switchTimelineMode("existing")}
+              >
+                Existing in
+              </button>
+              <button
+                type="button"
+                className="secondary-filters__mode-btn"
+                aria-pressed={timelineMode === "range"}
+                onClick={() => switchTimelineMode("range")}
+              >
+                Created / Ended
+              </button>
+            </div>
+
+            {timelineMode === "existing" ? (
+              <input
+                key={`year-${filters.activeInYear ?? ""}`}
+                type="number"
+                inputMode="numeric"
+                className="secondary-filters__year-input"
+                placeholder="Year (1914)"
+                aria-label="Existing in year"
+                defaultValue={filters.activeInYear ?? ""}
+                onChange={(e) => updateYearParam("year", e.target.value)}
+              />
+            ) : (
+              <div className="secondary-filters__year-ranges">
+                <div className="secondary-filters__range-pair">
+                  <span className="secondary-filters__range-label">Created</span>
+                  <input
+                    key={`fromMin-${filters.validFromMin ?? ""}`}
+                    type="number"
+                    inputMode="numeric"
+                    className="secondary-filters__year-input"
+                    placeholder="From"
+                    aria-label="Created from year"
+                    defaultValue={filters.validFromMin ?? ""}
+                    onChange={(e) => updateYearParam("fromMin", e.target.value)}
+                  />
+                  <span className="secondary-filters__range-dash" aria-hidden="true">–</span>
+                  <input
+                    key={`fromMax-${filters.validFromMax ?? ""}`}
+                    type="number"
+                    inputMode="numeric"
+                    className="secondary-filters__year-input"
+                    placeholder="To"
+                    aria-label="Created to year"
+                    defaultValue={filters.validFromMax ?? ""}
+                    onChange={(e) => updateYearParam("fromMax", e.target.value)}
+                  />
+                </div>
+
+                                <div
+                  className={`secondary-filters__range-pair ${
+                    isCurrentStatus ? "is-disabled" : ""
+                  }`}
+                  title={
+                    isCurrentStatus
+                      ? "Current entities have no end year"
+                      : undefined
+                  }
+                >
+                  <span className="secondary-filters__range-label">Ended</span>
+                  <input
+                    key={`toMin-${filters.validToMin ?? ""}-${isCurrentStatus}`}
+                    type="number"
+                    inputMode="numeric"
+                    className="secondary-filters__year-input"
+                    placeholder="From"
+                    aria-label="Ended from year"
+                    disabled={isCurrentStatus}
+                    defaultValue={isCurrentStatus ? "" : (filters.validToMin ?? "")}
+                    onChange={(e) => updateYearParam("toMin", e.target.value)}
+                  />
+                  <span className="secondary-filters__range-dash" aria-hidden="true">–</span>
+                  <input
+                    key={`toMax-${filters.validToMax ?? ""}-${isCurrentStatus}`}
+                    type="number"
+                    inputMode="numeric"
+                    className="secondary-filters__year-input"
+                    placeholder="To"
+                    aria-label="Ended to year"
+                    disabled={isCurrentStatus}
+                    defaultValue={isCurrentStatus ? "" : (filters.validToMax ?? "")}
+                    onChange={(e) => updateYearParam("toMax", e.target.value)}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* 3. Territory Type */}
         {sortedTypes.length > 0 && (
           <div
             className="secondary-filters__group"

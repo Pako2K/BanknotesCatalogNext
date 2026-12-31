@@ -1,6 +1,6 @@
 /**
  * Countries page filters. They live in the URL
- * (?continent=europe&q=fra&status=extinct&type=state,territory).
+ * (?continent=europe&q=fra&status=extinct&type=state&year=1914).
  */
 import type {
   Continent,
@@ -18,6 +18,14 @@ export type CountryFilters = {
   status: EntityStatus;
   /** Selected territory type codes (empty array = all types). */
   entityTypeCodes: string[];
+  /** Point-in-time filter: entity existed during this year. */
+  activeInYear?: number;
+  /** Foundation year range (valid_from). */
+  validFromMin?: number;
+  validFromMax?: number;
+  /** Dissolution/end year range (valid_to). */
+  validToMin?: number;
+  validToMax?: number;
 };
 
 export type SearchParams = Record<string, string | string[] | undefined>;
@@ -38,6 +46,14 @@ function parseTypeCodes(
   return validCodes ? unique.filter((code) => validCodes.has(code)) : unique;
 }
 
+function parseYear(raw: string | string[] | undefined): number | undefined {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.trim();
+  if (!/^-?\d{1,4}$/.test(trimmed)) return undefined;
+  const parsed = Number.parseInt(trimmed, 10);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
 export function parseFilters(
   params: SearchParams,
   continents: Continent[],
@@ -46,12 +62,18 @@ export function parseFilters(
   const validCodes = entityTypes
     ? new Set(entityTypes.map((t) => t.code))
     : undefined;
+  const status = parseStatus(params.status);
 
   return {
     continent: continents.find((c) => c.code === params.continent) ?? null,
     query: typeof params.q === "string" ? params.q.trim() : "",
-    status: parseStatus(params.status),
+    status,
     entityTypeCodes: parseTypeCodes(params.type, validCodes),
+    activeInYear: parseYear(params.year),
+    validFromMin: parseYear(params.fromMin),
+    validFromMax: parseYear(params.fromMax),
+    validToMin: status === "current" ? undefined : parseYear(params.toMin),
+    validToMax: status === "current" ? undefined : parseYear(params.toMax),
   };
 }
 
@@ -60,6 +82,11 @@ export function buildCountriesHref({
   query: text,
   status,
   entityTypeCodes,
+  activeInYear,
+  validFromMin,
+  validFromMax,
+  validToMin,
+  validToMax,
 }: CountryFilters): string {
   const query = new URLSearchParams();
   if (continent) query.set("continent", continent.code);
@@ -68,6 +95,12 @@ export function buildCountriesHref({
   if (entityTypeCodes && entityTypeCodes.length > 0) {
     query.set("type", entityTypeCodes.join(","));
   }
+  if (activeInYear != null) query.set("year", String(activeInYear));
+  if (validFromMin != null) query.set("fromMin", String(validFromMin));
+  if (validFromMax != null) query.set("fromMax", String(validFromMax));
+  if (validToMin != null) query.set("toMin", String(validToMin));
+  if (validToMax != null) query.set("toMax", String(validToMax));
+
   const search = query.toString();
   return search ? `/browse/countries?${search}` : "/browse/countries";
 }
@@ -87,7 +120,7 @@ const normalize = (text: string) =>
   text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 /** True when the name or the ISO code contains the typed text. */
-export function matchesQuery(entity:GeographicEntity, query=""): boolean {
+export function matchesQuery(entity:GeographicEntity,query=""): boolean {
   const wanted = normalize(query.trim());
   if (!wanted) return true;
   return [entity.short_name, entity.iso_3166_1_3 ?? ""].some((value) =>
@@ -101,6 +134,42 @@ export function matchesStatus(
 ): boolean {
   if (status === "current") return entity.valid_to == null;
   if (status === "extinct") return entity.valid_to != null;
+  return true;
+}
+
+export function matchesLifespan(
+  entity: GeographicEntity,
+  filters: CountryFilters,
+): boolean {
+  const { activeInYear, validFromMin, validFromMax, validToMin, validToMax } = filters;
+
+  if (activeInYear != null) {
+    const start = entity.valid_from ?? Number.NEGATIVE_INFINITY;
+    const end = entity.valid_to ?? Number.POSITIVE_INFINITY;
+    return activeInYear >= start && end >= activeInYear;
+  }
+
+  if (validFromMin != null) {
+    if (entity.valid_from == null || !(entity.valid_from >= validFromMin)) {
+      return false;
+    }
+  }
+  if (validFromMax != null) {
+    if (entity.valid_from == null || !(validFromMax >= entity.valid_from)) {
+      return false;
+    }
+  }
+  if (validToMin != null) {
+    if (entity.valid_to == null || !(entity.valid_to >= validToMin)) {
+      return false;
+    }
+  }
+  if (validToMax != null) {
+    if (entity.valid_to == null || !(validToMax >= entity.valid_to)) {
+      return false;
+    }
+  }
+
   return true;
 }
 
@@ -126,6 +195,7 @@ export function filterCountries(
     .filter((entity) => matchesQuery(entity, query))
     .filter((entity) => matchesStatus(entity, status))
     .filter((entity) => !allowedTypeIds || allowedTypeIds.has(entity.entity_type_id))
+    .filter((entity) => matchesLifespan(entity, filters))
     .sort((a, b) => a.short_name.localeCompare(b.short_name, "en"));
 }
 
@@ -154,8 +224,7 @@ export function toggleEntityType(
     ? filters.entityTypeCodes.filter((c) => c !== code)
     : [...filters.entityTypeCodes, code];
 
-  // If every single type is manually checked, normalize back to [] ("All").
-  if (allCodes.length > 0 && next.length === allCodes.length) {
+    if (allCodes.length > 0 && next.length === allCodes.length) {
     return { ...filters, entityTypeCodes: [] };
   }
   return { ...filters, entityTypeCodes: next };
