@@ -38,6 +38,12 @@ The current business API exposes:
 Route implementation is under `src/routers/`; FastAPI response models and
 Pydantic validation belong in `src/schemas/`.
 
+Every currency must have at least one `currency_name_period` record. The
+`current_name` response field is selected from the active period
+(`valid_to_year` is `null`) or, when no active period exists, the latest ended
+period. A periodless currency indicates a catalog invariant violation and
+causes currency list/detail routes to return HTTP 503.
+
 ## Database access
 
 - Use `app.` qualification for application tables.

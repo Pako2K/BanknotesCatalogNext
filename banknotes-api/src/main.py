@@ -1,11 +1,13 @@
 from contextlib import asynccontextmanager
+
 from fastapi import APIRouter, Depends, FastAPI
+from fastapi.responses import JSONResponse
 
-from src.database import close_db_pool, init_db_pool, pool
+from src import database
+from src.database import close_db_pool, init_db_pool
 from src.exceptions import register_exception_handlers
-from src.security import verify_internal_api_key
-
 from src.routers import currency, geography, lookup, stats
+from src.security import verify_internal_api_key
 
 
 @asynccontextmanager
@@ -24,12 +26,19 @@ app = FastAPI(
 register_exception_handlers(app)
 
 
-@app.get("/banknotes-catalog/health", tags=["system"])
-async def health_check() -> dict[str, str]:
+@app.get(
+    "/banknotes-catalog/health",
+    tags=["system"],
+    response_model=None,
+)
+async def health_check() -> dict[str, str] | JSONResponse:
     """Unauthenticated liveness/readiness check for container/process monitors."""
-    if pool is None:
-        return {"status": "degraded", "database": "uninitialized"}
-    async with pool.connection() as conn:
+    if database.pool is None:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "degraded", "database": "uninitialized"},
+        )
+    async with database.pool.connection() as conn:
         await conn.execute("SELECT 1;")
     return {"status": "ok", "database": "connected"}
 

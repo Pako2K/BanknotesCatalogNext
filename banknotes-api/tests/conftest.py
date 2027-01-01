@@ -10,7 +10,6 @@ from src.config import settings
 from src.database import close_db_pool, init_db_pool
 from src.main import app
 
-
 if sys.platform == "win32":
     def pytest_asyncio_loop_factories():
         return {"selector": asyncio.SelectorEventLoop}

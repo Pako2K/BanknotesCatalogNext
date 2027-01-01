@@ -136,6 +136,9 @@ sudo systemctl enable --now banknotes-api
    # Expected: HTTP/1.1 200 OK -> {"status":"ok","database":"connected"}
    ```
 
+   If the database pool is unavailable or uninitialized, the endpoint returns
+   HTTP 503 with `{"status":"degraded","database":"uninitialized"}`.
+
 2. **Authenticated Endpoint Test:**
    ```bash
    curl -i -H "X-API-Key: <your-internal-api-key>" \

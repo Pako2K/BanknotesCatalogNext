@@ -3,8 +3,21 @@ from fastapi.responses import JSONResponse
 from psycopg import errors as pg_errors
 
 
+class CatalogInvariantError(Exception):
+    """Raised when persisted catalog data violates a required application invariant."""
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Map PostgreSQL integrity and constraint errors to clean HTTP status codes."""
+
+    @app.exception_handler(CatalogInvariantError)
+    async def catalog_invariant_handler(
+        request: Request, exc: CatalogInvariantError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={"detail": str(exc)},
+        )
 
     @app.exception_handler(pg_errors.UniqueViolation)
     async def unique_violation_handler(
@@ -23,7 +36,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request, exc: pg_errors.ForeignKeyViolation
     ) -> JSONResponse:
         return JSONResponse(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={
                 "detail": "Referenced parent or related record does not exist, or record is still referenced.",
                 "constraint": exc.diag.constraint_name,
@@ -35,7 +48,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request, exc: pg_errors.CheckViolation
     ) -> JSONResponse:
         return JSONResponse(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={
                 "detail": "Input violates a database check constraint.",
                 "constraint": exc.diag.constraint_name,
@@ -48,7 +61,7 @@ def register_exception_handlers(app: FastAPI) -> None:
     ) -> JSONResponse:
         # Catches custom errors from deferred triggers (e.g., missing primary catalog_reference)
         return JSONResponse(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={
                 "detail": exc.diag.message_primary or "Database trigger validation failed.",
             },

@@ -6,10 +6,12 @@ from src.routers.stats import CATALOG_STATS_CACHE_KEY
 
 STATS_PATH = "/banknotes-catalog/api/v1/stats/catalog"
 
+
 @pytest.mark.asyncio
 async def test_get_catalog_stats_unauthorized(client: AsyncClient) -> None:
     response = await client.get(STATS_PATH, headers={"X-API-Key": "wrong-key"})
     assert response.status_code == 403
+
 
 @pytest.mark.asyncio
 async def test_get_catalog_stats_returns_counts_and_caches(client: AsyncClient) -> None:
@@ -27,7 +29,6 @@ async def test_get_catalog_stats_returns_counts_and_caches(client: AsyncClient) 
         "total_types",
         "total_variants",
         "total_issue_years",
-        "oldest_issue_year",
     }
     assert (count_keys | {"oldest_issue_year"}).issubset(body.keys())
 

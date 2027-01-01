@@ -45,3 +45,7 @@ tmp/
 
 # Media files (e.g. flags)
 /media/
+
+# Generated Coverage.py database containing test coverage state
+.coverage
+.coverage.*

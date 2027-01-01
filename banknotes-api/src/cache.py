@@ -1,5 +1,7 @@
 import threading
-from typing import Any
+from collections.abc import Awaitable, Callable
+from typing import Any, cast
+
 from cachetools import TTLCache
 
 from src.config import settings
@@ -34,7 +36,7 @@ class DomainCacheManager:
         """Clear all keys in a namespace matching a prefix (e.g., 'continents' or 'user:42')."""
         target = getattr(self, namespace)
         with self._lock:
-            keys_to_delete = [k for k in target.keys() if k.startswith(prefix)]
+            keys_to_delete = [k for k in target if k.startswith(prefix)]
             for k in keys_to_delete:
                 target.pop(k, None)
 
@@ -45,3 +47,18 @@ class DomainCacheManager:
 
 
 cache = DomainCacheManager()
+
+
+async def get_or_load[T](
+    namespace: str,
+    key: str,
+    loader: Callable[[], Awaitable[T]],
+) -> T:
+    """Return a cached value or load and cache it on a miss."""
+    cached = cache.get(namespace, key)
+    if cached is not None:
+        return cast(T, cached)
+
+    value = await loader()
+    cache.set(namespace, key, value)
+    return value

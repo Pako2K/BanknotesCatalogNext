@@ -1,6 +1,8 @@
 from collections import defaultdict
+
 from psycopg import AsyncConnection
 
+from src.exceptions import CatalogInvariantError
 from src.schemas.currency import CurrencyNamePeriodOut, CurrencyOut
 
 _CURRENCY_COLUMNS = """
@@ -24,7 +26,9 @@ def _resolve_most_recent_name(
 ) -> CurrencyNamePeriodOut:
     """Return the active name period (valid_to_year is None) or the most recent ended one."""
     if not periods:
-        raise ValueError("Currency has no associated currency_name_period records.")
+        raise CatalogInvariantError(
+            "Currency has no associated currency_name_period records."
+        )
 
     return max(
         periods,

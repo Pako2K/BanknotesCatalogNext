@@ -1,7 +1,10 @@
+from unittest.mock import AsyncMock
+
 import pytest
 from httpx import AsyncClient
 
 from src.cache import cache
+from src.repositories import lookup as lookup_repo
 from src.routers.lookup import CONTINENTS_CACHE_KEY
 
 BASE_PREFIX = "/banknotes-catalog/api/v1"
@@ -25,6 +28,14 @@ async def test_get_continents_unauthorized(client: AsyncClient) -> None:
 
 
 @pytest.mark.asyncio
+async def test_get_continents_missing_api_key(client: AsyncClient) -> None:
+    response = await client.get(f"{BASE_PREFIX}/continents", headers={"X-API-Key": ""})
+
+    assert response.status_code == 403
+    assert response.json() == {"detail": "Invalid or missing internal API key."}
+
+
+@pytest.mark.asyncio
 async def test_get_continents_returns_ordered_list_and_caches(client: AsyncClient) -> None:
     assert cache.get("lookup", CONTINENTS_CACHE_KEY) is None
 
@@ -39,6 +50,29 @@ async def test_get_continents_returns_ordered_list_and_caches(client: AsyncClien
     assert sort_orders == sorted(sort_orders)
     assert {"id", "code", "display_name", "sort_order"}.issubset(data[0].keys())
     assert cache.get("lookup", CONTINENTS_CACHE_KEY) is not None
+
+
+@pytest.mark.asyncio
+async def test_get_continents_uses_cached_value_without_fetching(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cached = [
+        {
+            "id": 1,
+            "code": "EU",
+            "display_name": "Europe",
+            "sort_order": 1,
+        }
+    ]
+    cache.set("lookup", CONTINENTS_CACHE_KEY, cached)
+    fetcher = AsyncMock()
+    monkeypatch.setattr(lookup_repo, "list_continents", fetcher)
+
+    response = await client.get(f"{BASE_PREFIX}/continents")
+
+    assert response.status_code == 200
+    assert response.json() == cached
+    fetcher.assert_not_awaited()
 
 
 @pytest.mark.asyncio

@@ -1,4 +1,5 @@
 from collections.abc import AsyncGenerator
+
 from psycopg import AsyncConnection
 from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
