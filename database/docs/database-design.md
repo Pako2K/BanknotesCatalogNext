@@ -9,7 +9,8 @@ The schema is implemented by the ordered transactional migrations
 [`005_banknote.sql`](../../database/migrations/005_banknote.sql),
 [`006_collection.sql`](../../database/migrations/006_collection.sql),
 [`007_issue_year_index.sql`](../../database/migrations/007_issue_year_index.sql),
-[`008_geography_flag.sql`](../../database/migrations/008_geography_flag.sql).
+[`008_geography_flag.sql`](../../database/migrations/008_geography_flag.sql),
+[`009_currency_name_period_invariant.sql`](../../database/migrations/009_currency_name_period_invariant.sql).
 They create migration tracking, lookup tables and data, geography, currency,
 banknote catalog, account, and collection tables, indexes, triggers, and views.
 Apply them once per environment in numeric order with the migrator role.
@@ -130,6 +131,11 @@ user-facing text, and sort fields control display order.
 - All year periods use inclusive bounds. `valid_from_year` is required;
   `valid_to_year` is nullable for a current period. The schema allows only one
   current currency-name period and one current official-name period per entity.
+- Every currency must have at least one `currency_name_period` row. A deferred
+  constraint trigger rejects a currency inserted without a period and rejects
+  deleting or updating the last period for a currency. Period moves also check
+  both the old and new currency. Create the currency and its period in the same
+  transaction.
 - A geographic entity's short name and type are part of its identity. A change
   creates a new entity with a dated relation to the previous one; an official
   name change alone uses another name-period row. ISO codes are optional

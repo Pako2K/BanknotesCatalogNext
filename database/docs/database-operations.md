@@ -81,10 +81,11 @@ psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-D
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/006_collection.sql
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/007_issue_year_index.sql
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/008_geography_flag.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/009_currency_name_period_invariant.sql
 ```
 
-Files `001` to `006` are transactional. `007` and `008` have no `BEGIN`, but
-contain their own `COMMIT` statements. Files `001` to `008` record a version in
+Files `001` to `006` and `009` are transactional. `007` and `008` have no `BEGIN`, but
+contain their own `COMMIT` statements. Files `001` to `009` record a version in
 `migration_meta.schema_migrations`. The lookup migration creates lookup tables
 and indexes; the seed migration adds lookup data. The geography and currency
 migrations create their respective domain tables and indexes. The banknote
@@ -111,6 +112,7 @@ psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-
 psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/006_collection.sql
 psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/007_issue_year_index.sql
 psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/008_geography_flag.sql
+psql -W -h ##HOST## -p ##PORT## -U banknotes_prod_migrator -d "BanknotesCatalog-PROD" -v ON_ERROR_STOP=1 -f database/migrations/009_currency_name_period_invariant.sql
 ```
 
 ## Future schema changes
