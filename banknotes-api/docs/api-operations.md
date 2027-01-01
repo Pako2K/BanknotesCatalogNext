@@ -1,11 +1,12 @@
 # Operations & Deployment Guide
 
-This document covers environment setup, database migration procedures, running the API in development and production, and operational maintenance for the **Banknote Catalog & Collection API**.
+This document covers environment setup, running the API, testing, and
+operational maintenance for the Banknote Catalog & Collection API.
 
 
 ## 1. Prerequisites
 
-* **Python:** 3.12 or higher
+* **Python:** 3.13 or higher
 * **PostgreSQL:** 15 or higher
 * **Database Roles (Pre-provisioned):**
   * **DEV:**  `banknotes_dev_app` (runtime DML)
@@ -14,9 +15,15 @@ This document covers environment setup, database migration procedures, running t
 > **Security Rule:** Never configure the API service to connect with a `*_migrator` role. `config.py` will refuse to start if `migrator` appears in `DATABASE_URL`.
 
 
-## 2. Database Initialization & Migrations
+## 2. Database initialization
 
-Before starting the API for the first time (or after schema updates), apply the ordered transactional migrations using the **migrator** role as defined in **database-operations.md**
+Before starting the API, provision PostgreSQL and apply migrations using the
+database operations guide:
+
+- [Database operations](../../database/docs/database-operations.md)
+
+The API must use the environment's runtime role, such as
+`banknotes_dev_app` or `banknotes_prod_app`, not a migrator role.
 
 
 ## 3. Application Setup
@@ -42,7 +49,7 @@ Before starting the API for the first time (or after schema updates), apply the 
 3. **Configure environment variables:**
 
    ```bash
-   cp .env.example .env
+   Copy `.env.example` to `.env` in `banknotes-api/`.
    ```
 
    Generate a strong random `INTERNAL_API_KEY`:
@@ -51,11 +58,11 @@ Before starting the API for the first time (or after schema updates), apply the 
    python -c "import secrets; print(secrets.token_urlsafe(32))"
    ```
 
-   Update `.env` with your environment-specific values:
+   Update `.env` with environment-specific values:
 
    ```env
    APP_ENV=dev
-   DATABASE_URL=postgresql://banknotes_dev_app:<password>@localhost:5432/banknotes
+   DATABASE_URL=postgresql://banknotes_dev_app:<password>@localhost:5432/BanknotesCatalog-DEV
    INTERNAL_API_KEY=<generated-secret>
    DB_POOL_MIN_SIZE=2
    DB_POOL_MAX_SIZE=10
@@ -67,14 +74,16 @@ Before starting the API for the first time (or after schema updates), apply the 
 
 ## 4. Running the API
 
+Run commands from `banknotes-api/`.
+
 ### Development Mode (Auto-Reload)
 
 ```bash
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+uvicorn src.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-* Interactive OpenAPI docs (available in dev): `http://127.0.0`
-* Health check: `http://127.0.0`
+* Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
+* Health check: `http://127.0.0.1:8000/banknotes-catalog/health`
 
 ### Production Mode
 
@@ -101,7 +110,7 @@ User=banknotes
 Group=banknotes
 WorkingDirectory=/opt/banknotes-api
 EnvironmentFile=/opt/banknotes-api/.env
-ExecStart=/opt/banknotes-api/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers
+ExecStart=/opt/banknotes-api/.venv/bin/uvicorn src.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers
 Restart=always
 RestartSec=3
 
@@ -123,18 +132,19 @@ sudo systemctl enable --now banknotes-api
 
 1. **Unauthenticated Health Check:**
    ```bash
-   curl -i http://127.0.0
+   curl -i http://127.0.0.1:8000/banknotes-catalog/health
    # Expected: HTTP/1.1 200 OK -> {"status":"ok","database":"connected"}
    ```
 
 2. **Authenticated Endpoint Test:**
    ```bash
-   curl -i -H "X-API-Key: <your-internal-api-key>" http://127.0.0
+   curl -i -H "X-API-Key: <your-internal-api-key>" \
+     http://127.0.0.1:8000/banknotes-catalog/api/v1/continents
    ```
 
 3. **Unauthorized Request Check:**
    ```bash
-   curl -i http://127.0.0
+   curl -i http://127.0.0.1:8000/banknotes-catalog/api/v1/continents
    # Expected: HTTP/1.1 403 Forbidden
    ```
 

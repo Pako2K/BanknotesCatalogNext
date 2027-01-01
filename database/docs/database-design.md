@@ -39,10 +39,12 @@ geographic_entity 1 ── * geographic_entity_flag                             
 
 ## Tables and fields
 
-Every `app` table has a generated `bigint` identity primary key named `id`.
-The `?` suffix below means the field is nullable; fields without it are
-required. Lookup `code` values are stable machine identifiers; display names
-and descriptions are user-facing text, and sort fields control display order.
+Most `app` tables use a generated `bigint` identity primary key named `id`.
+The exceptions are association tables or tables with natural composite keys,
+such as `banknote_tag` and `currency_unit_quantity_name`. The `?` suffix below
+means the field is nullable; fields without it are required. Lookup `code`
+values are stable machine identifiers; display names and descriptions are
+user-facing text, and sort fields control display order.
 
 ### Lookup tables
 
@@ -157,8 +159,9 @@ and descriptions are user-facing text, and sort fields control display order.
   use the series value.
 - `banknote_type` stores physical dimensions in millimeters. The horizontal
   and vertical sizes are optional but must either both be present or both be
-  absent. Main orientation defaults to horizontal. `composition_code` selects
-  the banknote substrate from the described composition lookup.
+  absent. When both are present, horizontal size must be greater than or equal
+  to vertical size. Main orientation defaults to horizontal. `composition_code`
+  selects the banknote substrate from the described composition lookup.
 - Commemorative status belongs to `banknote_series`; every variant in that
   series inherits it, so it is not duplicated on variants. Whether a variant
   was issued for circulation is a separate variant-level fact and is not

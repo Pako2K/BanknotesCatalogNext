@@ -19,6 +19,15 @@ psql -W -h ##HOST## -p ##PORT## -U postgres -d postgres -v env=##ENV## -f databa
 | Server-side application | `banknotes_dev_app` | `banknotes_prod_app` |
 | Schema migrations | `banknotes_dev_migrator` | `banknotes_prod_migrator` |
 
+The provisioning script:
+
+- makes the migrator role the database and `app` schema owner;
+- revokes public access to the database and `public` schema;
+- creates the `app` schema;
+- grants the runtime role connection, table, and sequence access;
+- applies matching default privileges so tables and sequences created by future
+  migrations are accessible to the runtime role.
+
 For each login role a password must be set. First connect once:
 
 ```text
@@ -74,8 +83,15 @@ psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-D
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/migrations/008_geography_flag.sql
 ```
 
-Files `001` to `006` are transactional. `007` and `008` have no `BEGIN`, so each
-statement commits on its own. Files `001` to `008` record a version in `migration_meta.schema_migrations`. The lookup migration creates lookup tables and indexes; the seed migration adds lookup data. The geography and currency migrations create their respective domain tables and indexes. The banknote migration creates issuing authorities, series, types, variants, tags, references, triggers, and views. The collection migration creates accounts and collection tables. Check the migration records before applying files; do not run the same version twice.
+Files `001` to `006` are transactional. `007` and `008` have no `BEGIN`, but
+contain their own `COMMIT` statements. Files `001` to `008` record a version in
+`migration_meta.schema_migrations`. The lookup migration creates lookup tables
+and indexes; the seed migration adds lookup data. The geography and currency
+migrations create their respective domain tables and indexes. The banknote
+migration creates issuing authorities, series, types, variants, tags,
+references, triggers, and views. The collection migration creates accounts and
+collection tables. Check the migration records before applying files; do not run
+the same version twice.
 
 Check whether a version is already applied with:
 
@@ -112,4 +128,7 @@ psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-D
 psql -W -h ##HOST## -p ##PORT## -U banknotes_dev_migrator -d "BanknotesCatalog-DEV" -v ON_ERROR_STOP=1 -f database/seeds/004_dev_flags.sql
 ```
 
+Each seed file inserts a version-prefixed record into
+`migration_meta.schema_migrations` (`001-seed` through `004-seed`) and is not
+safe to run repeatedly. Check the migration records before applying seeds.
 The flag seed stores file names only. Add the image files separately.
