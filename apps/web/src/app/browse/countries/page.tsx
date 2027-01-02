@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { CountriesView } from "@/components/countries/countries-view";
-import { RetryButton } from "@/components/retry-button";
+import { RetryButton } from "@/components/ui/retry-button";
 import { getCachedEntityTypes, getCachedGeographicEntities } from "@/lib/banknotes-api/cached";
 import { getContinents } from "@/lib/banknotes-api/client";
 import {
@@ -18,7 +18,7 @@ import "./countries.css";
 
 export const metadata: Metadata = { title: "Countries & Territories" };
 
-async function CountriesContent({
+export async function CountriesContent({
   searchParams,
 }: {
   searchParams: Promise<SearchParams>;

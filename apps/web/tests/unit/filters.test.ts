@@ -5,7 +5,7 @@ import type {
   Continent,
   EntityType,
   GeographicEntity,
-} from "../src/lib/banknotes-api/types.ts";
+} from "../../src/lib/banknotes-api/types.ts";
 import {
   buildCountriesHref,
   COUNTRIES_FILTER_COOKIE,
@@ -16,7 +16,7 @@ import {
   toggleContinent,
   toggleEntityType,
   type CountryFilters,
-} from "../src/lib/countries/filters.ts";
+} from "../../src/lib/countries/filters.ts";
 
 const continents: Continent[] = [
   { id: 1, code: "europe", display_name: "Europe", sort_order: 1 },
@@ -81,6 +81,11 @@ const baseFilters = (overrides: Partial<CountryFilters> = {}): CountryFilters =>
   query: "",
   status: "all",
   entityTypeCodes: [],
+  activeInYear: undefined,
+  validFromMin: undefined,
+  validFromMax: undefined,
+  validToMin: undefined,
+  validToMax: undefined,
   ...overrides,
 });
 
@@ -204,6 +209,36 @@ describe("filterCountries", () => {
       entityTypes,
     );
     assert.deepEqual(endedBefore1920.map((e) => e.short_name), ["Austria-Hungary"]);
+  });
+
+  test("rejects range bounds for entities with missing lifespan values", () => {
+    const entity = { ...entities[0], valid_from: null, valid_to: null };
+    const result = filterCountries(
+      [entity],
+      baseFilters({
+        validFromMin: 1900,
+        validFromMax: 1950,
+        validToMin: 1900,
+        validToMax: 1950,
+      }),
+      entityTypes,
+    );
+
+    assert.deepEqual(result, []);
+  });
+
+  test("rejects end-year bounds for entities without an end year", () => {
+    const entity = { ...entities[0], valid_to: null };
+    const result = filterCountries(
+      [entity],
+      baseFilters({
+        validToMin: 1900,
+        validToMax: 1950,
+      }),
+      entityTypes,
+    );
+
+    assert.deepEqual(result, []);
   });
 });
 

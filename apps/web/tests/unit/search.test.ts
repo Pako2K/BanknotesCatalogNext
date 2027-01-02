@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { GeographicEntity } from "../src/lib/banknotes-api/types.ts";
-import { buildCountriesHref, matchesQuery, parseFilters } from "../src/lib/countries/filters.ts";
+import type { GeographicEntity } from "../../src/lib/banknotes-api/types.ts";
+import { buildCountriesHref, matchesQuery, parseFilters } from "../../src/lib/countries/filters.ts";
 
 const entity: GeographicEntity = {
   id: 1,
@@ -12,6 +12,8 @@ const entity: GeographicEntity = {
   primary_continent_id: 1,
   secondary_continent_id: null,
   description: "Test entity",
+  valid_from: null,
+  valid_to: null,
 };
 
 test("matches the name or the ISO code, ignoring case and accents", () => {
@@ -23,5 +25,13 @@ test("matches the name or the ISO code, ignoring case and accents", () => {
 
 test("reads the search from the URL and keeps it in links", () => {
   assert.equal(parseFilters({ q: " fra " }, []).query, "fra");
-  assert.equal(buildCountriesHref({ continent: null, query: "fra" }), "/browse/countries?q=fra");
+  assert.equal(
+    buildCountriesHref({
+      continent: null,
+      query: "fra",
+      status: "all",
+      entityTypeCodes: [],
+    }),
+    "/browse/countries?q=fra",
+  );
 });

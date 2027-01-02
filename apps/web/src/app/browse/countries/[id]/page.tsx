@@ -2,10 +2,10 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { PlaceholderPage } from "@/components/ui/placeholder-page";
 import { ApiError, getGeographicEntity } from "@/lib/banknotes-api/client";
 
-async function CountryContent({ params }: { params: Promise<{ id: string }> }) {
+export async function CountryContent({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const { id } = await params;
   if (!/^\d+$/.test(id)) notFound();

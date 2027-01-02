@@ -5,8 +5,10 @@ import {
   ApiError,
   getContinents,
   getEntityTypes,
+  getGeographicEntities,
   getGeographicEntity,
-} from "../src/lib/banknotes-api/client.ts";
+  getCatalogStats,
+} from "../../src/lib/banknotes-api/client.ts";
 
 beforeEach(() => {
   process.env.BANKNOTES_API_URL = "http://api.test/";
@@ -35,6 +37,23 @@ test("fetches entity types from the versioned endpoint", async () => {
   const [url, init] = fetchMock.mock.calls[0].arguments;
   assert.equal(url, "http://api.test/banknotes-catalog/api/v1/geographic-entity-types");
   assert.deepEqual(init?.headers, { "X-API-Key": "secret" });
+});
+
+test("fetches geographic entities and catalog stats", async () => {
+  const fetchMock = mock.method(globalThis, "fetch", async () => Response.json([]));
+
+  assert.deepEqual(await getGeographicEntities(), []);
+  assert.deepEqual(await getCatalogStats(), []);
+
+  const calls = fetchMock.mock.calls;
+  assert.equal(
+    calls[0].arguments[0],
+    "http://api.test/banknotes-catalog/api/v1/geographic-entities",
+  );
+  assert.equal(
+    calls[1].arguments[0],
+    "http://api.test/banknotes-catalog/api/v1/stats/catalog",
+  );
 });
 
 test("reports the HTTP status of a failed request", async () => {

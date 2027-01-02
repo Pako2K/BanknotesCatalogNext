@@ -13,7 +13,7 @@ import {
 
 import { FilterCookieSync } from "./filter-cookie-sync";
 
-import { ContinentFilter } from "@/components/continent-filter/continent-filter";
+import { ContinentFilter } from "@/components/ui/continent-filter/continent-filter";
 import { SearchBox } from "@/components/search-box/search-box";
 import { CountryList } from "./country-list";
 import { CountryStats } from "./country-stats";

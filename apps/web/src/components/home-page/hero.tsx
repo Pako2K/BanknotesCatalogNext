@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
 
-import { Icon } from "@/components/icons";
+import { Icon } from "@/components/ui/icons";
 
 import "./hero.css";
 

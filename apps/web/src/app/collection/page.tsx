@@ -1,4 +1,4 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { PlaceholderPage } from "@/components/ui/placeholder-page";
 
 export default function CollectionPage() {
   return (

@@ -1,7 +1,7 @@
 import { createElement, Suspense } from "react";
 import { notFound } from "next/navigation";
 
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { PlaceholderPage } from "@/components/ui/placeholder-page";
 
 const categories = {
   currencies: {

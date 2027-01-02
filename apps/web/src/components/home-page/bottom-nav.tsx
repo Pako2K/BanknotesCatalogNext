@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Icon, type IconName } from "@/components/icons";
+import { Icon, type IconName } from "@/components/ui/icons";
 
 import "./bottom-nav.css";
 

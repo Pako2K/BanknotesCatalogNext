@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { Icon } from "@/components/icons";
+import { Icon } from "@/components/ui/icons";
 
 import type { CatalogBadges } from "@/lib/catalog-badges";
 

@@ -57,7 +57,13 @@ npm test
 npm run build
 ```
 
-`npm test` runs TypeScript tests in `tests/` with Node's built-in test runner.
+`npm test` runs:
+
+- Node's built-in test runner for TypeScript utility tests in `tests/unit/`;
+- Vitest for component and App Router tests in `tests/components/` and
+  `tests/pages/`.
+
+Shared component-test setup is in `tests/setup.ts`.
 
 ## API and cache behavior
 

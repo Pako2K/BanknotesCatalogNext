@@ -103,8 +103,11 @@ export function SecondaryFilters({ entityTypes, filters }: SecondaryFiltersProps
 
   // Sync mode if user navigates via Back/Forward buttons
   useEffect(() => {
-    if (hasRangeValues) setTimelineMode("range");
-    else if (filters.activeInYear != null) setTimelineMode("existing");
+    const timeout = setTimeout(() => {
+      if (hasRangeValues) setTimelineMode("range");
+      else if (filters.activeInYear != null) setTimelineMode("existing");
+    }, 0);
+    return () => clearTimeout(timeout);
   }, [hasRangeValues, filters.activeInYear]);
 
   const debounceTimer = useRef<ReturnType<typeof setTimeout>>(undefined);

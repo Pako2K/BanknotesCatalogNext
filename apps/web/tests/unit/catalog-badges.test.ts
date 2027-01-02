@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mock, test } from "node:test";
 
-import { getCatalogBadges, toCatalogBadges } from "../src/lib/catalog-badges.ts";
+import { getCatalogBadges, toCatalogBadges } from "../../src/lib/catalog-badges.ts";
 
 const stats = {
   total_geographic_entities: 78,

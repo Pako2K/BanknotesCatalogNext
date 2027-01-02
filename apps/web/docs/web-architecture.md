@@ -11,10 +11,15 @@ and the `@/*` alias for `src/*`.
 The browser-facing application includes:
 
 - App Router pages under `src/app/`;
-- reusable components under `src/components/`;
+- feature components under `src/components/countries/`, `home-page/`,
+  `search-box/`, and `site-header/`;
+- reusable UI primitives and shared controls under `src/components/ui/`;
 - server-side API integration under `src/lib/banknotes-api/`;
 - country filtering utilities under `src/lib/countries/`;
 - local media serving through `src/app/media/[...path]/route.ts`.
+
+Shared UI includes `ContinentFilter`, `PlaceholderPage`, `RetryButton`, and
+icons. Feature-specific components remain grouped with the feature they serve.
 
 ## Server/client boundaries
 
@@ -61,6 +66,6 @@ The flag base URL is configured separately for browser-facing media URLs.
 
 ## Testing
 
-Tests under `tests/` use Node's built-in test runner. Existing coverage focuses
-on API client behavior, media serving, filters, catalog badges, search helpers,
-and continent toggling.
+Tests under `tests/unit/` use Node's built-in test runner. Component and App
+Router behavior is tested with Vitest, jsdom, and Testing Library under
+`tests/components/` and `tests/pages/`.

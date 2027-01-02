@@ -6,22 +6,41 @@ const MIME_TYPES: Record<string, string> = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
 };
 
+function isInsideRoot(root: string, target: string): boolean {
+  const relative = path.relative(root, target);
+  return (
+    relative !== ".." &&
+    !relative.startsWith(`..${path.sep}`) &&
+    !path.isAbsolute(relative)
+  );
+}
+
 export async function serveLocalMedia(segments: string[]): Promise<Response> {
-  const mediaRoot = path.resolve(
+  const mediaRoot = path.resolve(/* turbopackIgnore: true */
     process.cwd(),
     process.env.LOCAL_MEDIA_ROOT || "media"
   );
-  const filePath = path.resolve(mediaRoot, ...segments);
+  const filePath = path.resolve(/* turbopackIgnore: true */ mediaRoot, ...segments);
 
   if (!filePath.startsWith(mediaRoot + path.sep)) {
     return new Response("Forbidden", { status: 403 });
   }
 
   try {
-    const fileBuffer = await fs.readFile(filePath);
-    const ext = path.extname(filePath).toLowerCase();
+    const [realMediaRoot, realFilePath] = await Promise.all([
+      fs.realpath(mediaRoot),
+      fs.realpath(filePath),
+    ]);
+
+    if (!isInsideRoot(realMediaRoot, realFilePath)) {
+      return new Response("Forbidden", { status: 403 });
+    }
+
+    const fileBuffer = await fs.readFile(realFilePath);
+    const ext = path.extname(realFilePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
 
     return new Response(fileBuffer, {

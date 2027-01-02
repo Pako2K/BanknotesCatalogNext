@@ -25,6 +25,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Source layout
+
+The application uses Next.js App Router pages under `src/app/`. Components are
+grouped by feature in `src/components/countries/`, `home-page/`, `search-box/`,
+and `site-header/`; reusable controls and primitives live in
+`src/components/ui/`. Server-side API integration is under
+`src/lib/banknotes-api/`.
+
 ## Banknotes API connection
 
 Start `banknotes-api`, then copy `.env.example` to `.env.local` and configure
@@ -38,5 +46,10 @@ npm test
 npm run build
 ```
 
-`npm test` runs the TypeScript tests in `tests/` with Node's built-in test
-runner.
+`npm test` runs both test suites:
+
+- Node's built-in test runner for utility tests in `tests/unit/`;
+- Vitest with jsdom and Testing Library for component and App Router tests in
+  `tests/components/` and `tests/pages/`.
+
+Test setup shared by the component tests is in `tests/setup.ts`.
